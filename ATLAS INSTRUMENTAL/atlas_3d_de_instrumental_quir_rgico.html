@@ -692,10 +692,10 @@
         builder: 'towelClamp',
         params: {},
         articulationName: 'Abrir / Cerrar Puntas',
-        summary: 'Pinza de puntas curvas agudas enfrentadas para fijar campos quirúrgicos estériles entre sí.',
-        clinicalUse: 'Fijación de sábanas y campos quirúrgicos alrededor de la incisión, y sujeción ordenada de cables de electrobisturí o tubos de aspiración.',
-        anatomy: 'Anillas, cremallera y dos ramas curvas terminadas en puntas afiladas que se superponen al cerrarse.',
-        nursingCare: 'NUNCA perforar la piel del paciente con pinzas de campo ni pinzar campos desechables impermeables si compromete la barrera estéril.'
+        summary: 'Pinza perforante de puntas curvas agudas superpuestas para fijar campos quirúrgicos estériles y cables.',
+        clinicalUse: 'Fijación de sábanas y campos quirúrgicos delimitando la zona operatoria (primer campo), y sujeción ordenada de cables de electrobisturí o tubos de aspiración mediante su aro distal.',
+        anatomy: 'Anillas ergonómicas, cremallera de 3 dientes, caja de traba (Box-Lock) con cruce en X y dos ramas arqueadas en semiluna terminadas en puntas agudas que se superponen lateralmente al cerrar sin despuntarse.',
+        nursingCare: 'NUNCA perforar la piel del paciente ni pinzar campos desechables impermeables si compromete la barrera estéril. Revisar que ambas puntas sigan alineadas y afiladas antes de esterilizar.'
       },
 
       // --- 4. GENERAL: SEPARACIÓN ---
@@ -4048,54 +4048,207 @@
       };
     }
 
-    // --- 7. PINZA DE CAMPO BACKHAUS ---
+    // --- 7. PINZA DE CAMPO BACKHAUS (130 mm · CRUCE EN X + PUNTAS PERFORANTES SUPERPUESTAS) ---
     function buildTowelClamp() {
       const root = new THREE.Group();
-      function createHalf(sideSign) {
+      // Escala métrica real: Pinza de Campo de Backhaus 130 mm (13.0 cm) · 1 u ≈ 30.2 mm
+      const shaftLen = 2.08;
+      const hallmark = 'BACKHAUS 130mm · STAINLESS 316L · CE';
+
+      // Cruce real en X a través del Box-Lock:
+      // ringSign = +1: Anilla SUPERIOR (+Y) -> cruza Box-Lock -> Garra curva INFERIOR (-Y)
+      // ringSign = -1: Anilla INFERIOR (-Y) -> cruza Box-Lock -> Garra curva SUPERIOR (+Y)
+      function createCrossingBackhausBranch(ringSign) {
         const half = new THREE.Group();
-        const ring = createErgonomicFingerRing(0.43, 0.34, 0.058, MAT.steelMirror);
-        ring.position.set(-2.25, sideSign * 0.44, 0);
+        const jawSign = -ringSign;
+        const ringY = ringSign * 0.40;
+        const ringX = -shaftLen - 0.34;
+
+        // 1) Anilla ovalada ergonómica + cuello forjado pulido
+        const ring = createErgonomicFingerRing(0.42, 0.33, 0.056, MAYO_MIRROR_BEVEL);
+        ring.position.set(ringX, ringY, ringSign * 0.007);
         half.add(ring);
-        half.add(createAnatomicalRatchet(-1.72, sideSign));
 
-        const shaftCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-1.9, sideSign * 0.28, 0),
-          new THREE.Vector3(-0.95, sideSign * 0.14, 0),
-          new THREE.Vector3(0, 0, sideSign * 0.015)
-        ]);
-        half.add(new THREE.Mesh(createChamferedBarGeometry(shaftCurve, () => 0.055, () => 0.042, 16), MAT.steelSatin));
+        const neckPts = [
+          new THREE.Vector3(ringX + 0.38, ringY * 0.88, ringSign * 0.008),
+          new THREE.Vector3(-shaftLen + 0.14, ringY * 0.72, ringSign * 0.010)
+        ];
+        half.add(new THREE.Mesh(
+          createChamferedBarGeometry(new THREE.CatmullRomCurve3(neckPts), (u) => 0.058 - u * 0.005, () => 0.042, 8),
+          MAYO_MIRROR_BEVEL
+        ));
 
-        const clawCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(0, 0, 0),
-          new THREE.Vector3(0.55, sideSign * 0.44, 0),
-          new THREE.Vector3(1.18, sideSign * 0.34, 0),
-          new THREE.Vector3(1.36, -sideSign * 0.04, 0)
-        ]);
-        const claw = new THREE.Mesh(
-          createChamferedBarGeometry(clawCurve, (u) => 0.048 * (1 - u * 0.78), (u) => 0.042 * (1 - u * 0.78), 24),
-          MAT.steelMirror
+        // 2) Cremallera entrelazada de 3 dientes (Ratchet)
+        half.add(createInterlockingRatchet(-shaftLen + 0.30, ringSign, 0.94));
+
+        // 3) Caña satinada compacta y rígida que converge al Box-Lock
+        const zBranch = ringSign * 0.014;
+        const shaftPts = [
+          new THREE.Vector3(-shaftLen + 0.13, ringY * 0.71, ringSign * 0.010),
+          new THREE.Vector3(-shaftLen * 0.50, ringSign * 0.155, zBranch),
+          new THREE.Vector3(-0.16, ringSign * 0.036, zBranch),
+          new THREE.Vector3(0.03, jawSign * 0.008, 0)
+        ];
+        const shaftMesh = new THREE.Mesh(
+          createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(shaftPts),
+            (u) => 0.056 - u * 0.007,
+            (u) => 0.042 - u * 0.006,
+            22
+          ),
+          MAYO_SATIN_STEEL
         );
-        half.add(claw);
+        shaftMesh.castShadow = true;
+        half.add(shaftMesh);
+
+        // Grabado láser en ambas caras externas
+        const laserPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.06, 0.088),
+          getHemostatLaserMaterial(hallmark)
+        );
+        laserPlane.position.set(-shaftLen * 0.50, ringSign * 0.152, ringSign * 0.054);
+        laserPlane.rotation.z = -ringSign * 0.145;
+        if (ringSign < 0) laserPlane.rotation.y = Math.PI;
+        half.add(laserPlane);
+
+        // Mejillas fresadas del Box-Lock embutido
+        if (ringSign > 0) {
+          const boxShape = new THREE.Shape();
+          const bw = 0.142, bh = 0.086, br = 0.030;
+          boxShape.moveTo(-bw + br, -bh);
+          boxShape.lineTo(bw - br, -bh);
+          boxShape.quadraticCurveTo(bw, -bh, bw, -bh + br);
+          boxShape.lineTo(bw, bh - br);
+          boxShape.quadraticCurveTo(bw, bh, bw - br, bh);
+          boxShape.lineTo(-bw + br, bh);
+          boxShape.quadraticCurveTo(-bw, bh, -bw, bh - br);
+          boxShape.lineTo(-bw, -bh + br);
+          boxShape.quadraticCurveTo(-bw, -bh, -bw + br, -bh);
+          const boxGeo = new THREE.ExtrudeGeometry(boxShape, {
+            depth: 0.094,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            bevelSize: 0.011,
+            bevelThickness: 0.009
+          });
+          boxGeo.center();
+          const boxCheeks = new THREE.Mesh(boxGeo, MAYO_SATIN_STEEL);
+          boxCheeks.castShadow = true;
+          half.add(boxCheeks);
+        }
+
+        // 4) Garra arqueada en semiluna (firma anatómica de la Backhaus) con paso lateral microscópico en Z
+        // para que al cerrar en 0% las puntas se superpongan limpiamente lado a lado sin chocar de frente
+        const tipBypassZ = jawSign * 0.0095;
+        const clawPts = [
+          new THREE.Vector3(0.02, jawSign * 0.012, 0),
+          new THREE.Vector3(0.24, jawSign * 0.195, tipBypassZ * 0.15),
+          new THREE.Vector3(0.56, jawSign * 0.415, tipBypassZ * 0.35),
+          new THREE.Vector3(0.92, jawSign * 0.455, tipBypassZ * 0.60),
+          new THREE.Vector3(1.22, jawSign * 0.315, tipBypassZ * 0.85),
+          new THREE.Vector3(1.34, jawSign * 0.095, tipBypassZ),
+          new THREE.Vector3(1.32, -jawSign * 0.018, tipBypassZ)
+        ];
+        const clawCurve = new THREE.CatmullRomCurve3(clawPts);
+
+        // Perfil redondeado de sección elíptica decreciente hasta la punta perforante
+        const clawSegs = 36;
+        const radialSegs = 14;
+        const frames = clawCurve.computeFrenetFrames(clawSegs, false);
+        const cPos = [];
+        const cIdx = [];
+        const cUvs = [];
+
+        for (let i = 0; i <= clawSegs; i++) {
+          const u = i / clawSegs;
+          const pt = clawCurve.getPointAt(u);
+          const N = frames.normals[i];
+          const B = frames.binormals[i];
+          // Transición suave de base robusta (0.050 x 0.044) -> gancho fino -> punta aguda (0.003)
+          const taper = Math.pow(1 - u, 0.72);
+          const rA = 0.050 * taper + 0.0025;
+          const rB = 0.044 * taper + 0.0025;
+
+          for (let j = 0; j <= radialSegs; j++) {
+            const ang = (j / radialSegs) * Math.PI * 2;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const vx = pt.x + (N.x * ca * rA + B.x * sa * rB);
+            const vy = pt.y + (N.y * ca * rA + B.y * sa * rB);
+            const vz = pt.z + (N.z * ca * rA + B.z * sa * rB);
+            cPos.push(vx, vy, vz);
+            cUvs.push(u, j / radialSegs);
+          }
+        }
+        const stride = radialSegs + 1;
+        for (let i = 0; i < clawSegs; i++) {
+          for (let j = 0; j < radialSegs; j++) {
+            const a = i * stride + j;
+            const b = (i + 1) * stride + j;
+            const c = (i + 1) * stride + (j + 1);
+            const d = i * stride + (j + 1);
+            cIdx.push(a, d, b);
+            cIdx.push(b, d, c);
+          }
+        }
+        // Cierre cónico afilado en la punta distal
+        const apexPt = clawCurve.getPointAt(1.0);
+        const apexTan = clawCurve.getTangentAt(1.0).normalize();
+        const apexIdx = cPos.length / 3;
+        cPos.push(
+          apexPt.x + apexTan.x * 0.055,
+          apexPt.y + apexTan.y * 0.055,
+          apexPt.z + apexTan.z * 0.055
+        );
+        cUvs.push(1.0, 0.5);
+        const lastRing = clawSegs * stride;
+        for (let j = 0; j < radialSegs; j++) {
+          cIdx.push(lastRing + j, lastRing + j + 1, apexIdx);
+        }
+
+        const clawGeo = new THREE.BufferGeometry();
+        clawGeo.setAttribute('position', new THREE.Float32BufferAttribute(cPos, 3));
+        clawGeo.setAttribute('uv', new THREE.Float32BufferAttribute(cUvs, 2));
+        clawGeo.setIndex(cIdx);
+        clawGeo.computeVertexNormals();
+
+        const clawMesh = new THREE.Mesh(clawGeo, MAYO_MIRROR_BEVEL);
+        clawMesh.castShadow = true;
+        half.add(clawMesh);
 
         return half;
       }
 
-      const topHalf = createHalf(1);
-      const botHalf = createHalf(-1);
-      const boxLock = createAnatomicalBoxLock();
-      root.add(topHalf, botHalf, boxLock);
-      root.position.x = 0.45;
+      const branchA = createCrossingBackhausBranch(1);   // Anilla arriba -> Garra abajo
+      const branchB = createCrossingBackhausBranch(-1);  // Anilla abajo  -> Garra arriba
+
+      // Remache central esmerilado a ras
+      const rivetR = 0.041;
+      const rivetDepth = 0.118;
+      const rivetRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR * 1.24, rivetR * 1.24, rivetDepth - 0.004, 24).rotateX(Math.PI / 2),
+        MAT.steelDarkPivot
+      );
+      const rivetPin = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR, rivetR, rivetDepth, 24).rotateX(Math.PI / 2),
+        MAYO_MIRROR_BEVEL
+      );
+
+      const rootX = 0.55;
+      const rootY = 0.58;
+      root.add(branchA, branchB, rivetRing, rivetPin);
+      root.position.set(rootX, rootY, 0);
 
       return {
         root,
+        defaultArticulation: 0.25,
         anchors: {
-          tip: new THREE.Vector3(1.65, 0, 0),
-          joint: new THREE.Vector3(0.45, 0, 0)
+          tip: new THREE.Vector3(rootX + 1.28, rootY, 0),
+          joint: new THREE.Vector3(rootX, rootY, 0)
         },
         updateArticulation: (t) => {
-          const angle = t * 0.38;
-          topHalf.rotation.z = angle;
-          botHalf.rotation.z = -angle;
+          const angle = t * 0.42;
+          branchA.rotation.z = -angle;
+          branchB.rotation.z = angle;
         }
       };
     }
