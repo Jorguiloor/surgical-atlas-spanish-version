@@ -256,6 +256,38 @@
           </div>
           <div id="esu-mode-info" class="rounded-xl p-2.5 bg-surgical-950/90 border border-slate-800 text-[11px] leading-snug text-slate-200 space-y-1"></div>
         </div>
+
+        <!-- Interactive Laparoscopic Trocar Detachable Parts & How-It-Works Panel (Only visible for Trócar) -->
+        <div id="trocar-controls-panel" class="hidden bg-surgical-900/92 backdrop-blur-md border border-slate-700/90 rounded-2xl p-3 shadow-2xl pointer-events-auto space-y-2 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-teal-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-cubes-stacked text-sky-400"></i> Partes Desmontables del Trócar (10/12 mm)
+            </span>
+            <div class="flex items-center gap-1">
+              <button data-trocar-view="assembled" class="trocar-view-btn px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[9px] font-mono text-slate-200 transition">Ensamblado</button>
+              <button data-trocar-view="exploded" class="trocar-view-btn px-2 py-0.5 rounded-md bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/60 text-[9px] font-mono text-sky-200 transition">Despiece</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-trocar-part="cannula" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-md bg-sky-500/20 text-sky-300 font-mono text-[9px] flex items-center justify-center shrink-0">1</span>
+              <span class="truncate">Cánula + Llave CO₂</span>
+            </button>
+            <button data-trocar-part="valve" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-md bg-teal-500/20 text-teal-300 font-mono text-[9px] flex items-center justify-center shrink-0">2</span>
+              <span class="truncate">Válvula Pico de Pato</span>
+            </button>
+            <button data-trocar-part="seal" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-[9px] flex items-center justify-center shrink-0">3</span>
+              <span class="truncate">Sello Universal 5–12 mm</span>
+            </button>
+            <button data-trocar-part="obturator" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-md bg-amber-500/20 text-amber-300 font-mono text-[9px] flex items-center justify-center shrink-0">4</span>
+              <span class="truncate">Obturador Óptico</span>
+            </button>
+          </div>
+          <div id="trocar-part-info" class="rounded-xl p-2.5 bg-surgical-950/90 border border-slate-800 text-[11px] leading-snug text-slate-200 space-y-1"></div>
+        </div>
       </div>
 
       <!-- Top Right Quick Camera & Inspection Controls -->
@@ -797,36 +829,36 @@
       {
         id: 'rinonera',
         code: 'INST-26',
-        name: 'Riñonera / Batea Quirúrgica Semilunar',
-        eponym: 'Estándar Inox',
+        name: 'Riñonera / Batea Quirúrgica Semilunar (700 ml)',
+        eponym: 'Estándar Inox 316L · 25 cm',
         category: 'General - Síntesis y Aspiración',
         length: '25.0 cm',
         lengthCm: 25.0,
         builder: 'basin',
         params: {},
-        articulationName: 'Inclinar Recipiente',
-        summary: 'Recipiente anatómico en forma de riñón para soluciones estériles, recolección de líquidos y piezas anatómicas.',
-        clinicalUse: 'Contención de solución salina tibia, recepción de muestras quirúrgicas, lavado de instrumental o recolección de fluidos.',
-        anatomy: 'Acero inoxidable sin costuras con borde superior redondeado y curvatura cóncava que se adapta al contorno corporal o de la mesa.',
-        nursingCare: 'Nunca utilizar como depósito de cortopunzantes sueltos; mantener identificada cada solución en mesa auxiliar.'
+        articulationName: 'Inclinar / Ver Interior Cóncavo',
+        summary: 'Recipiente anatómico profundo de acero inoxidable sin costuras (700 ml) con borde enrollado y escala interna volumétrica.',
+        clinicalUse: 'Contención de solución salina tibia, zona neutra segura para entrega de bisturíes/cortopunzantes, recepción de piezas anatómicas, lavado de instrumental y recolección de fluidos junto al contorno del paciente.',
+        anatomy: 'Acero inoxidable 316L de embutición profunda sin costuras (25 × 14 × 4.6 cm): pared cóncava acampanada a 15° con radio higiénico interno continuo (sin ángulos vivos), borde superior enrollado atraumático, escotadura renal anatómica para adaptarse al cuerpo y marcas volumétricas internas (100 / 250 / 500 ml).',
+        nursingCare: 'Ideal como bandeja de zona neutra para el pase de bisturí. Nunca acumular cortopunzantes sueltos sin control visual; identificar con rotulación estéril toda solución contenida en mesa auxiliar.'
       },
 
       // --- 6. LAPAROSCOPIA Y MÍNIMA INVASIÓN ---
       {
         id: 'trocar-laparoscopico',
         code: 'INST-27',
-        name: 'Trócar Laparoscópico 10/12 mm con Válvula',
-        eponym: 'Hasson / Óptico Estándar',
+        name: 'Trócar Laparoscópico 10/12 mm (4 Partes Desmontables)',
+        eponym: 'Óptico sin Cuchilla (Bladeless) · 10/12 mm',
         category: 'Laparoscopia',
         length: '15.0 cm',
         lengthCm: 15.0,
         builder: 'trocar',
         params: {},
-        articulationName: 'Introducir / Retirar Punzón',
-        summary: 'Puerto de acceso transabdominal hermético para introducción de óptica e instrumental laparoscópico.',
-        clinicalUse: 'Creación y mantenimiento de puertos de trabajo en colecistectomía, apendicectomía, cirugía bariátrica y ginecología laparoscópica.',
-        anatomy: 'Cánula externa roscada/lisa, válvula interna de silicona para evitar fuga de neumoperitoneo (CO₂), llave de insuflación Luer-Lock y punzón piramidal retráctil.',
-        nursingCare: 'Verificar integridad de las gomas y válvulas de estanqueidad antes de insertar; abrir la llave de paso al introducir el punzón.'
+        articulationName: 'Desmontar / Ensamblar Partes',
+        summary: 'Puerto transabdominal hermético en 4 módulos desmontables para crear acceso y mantener el neumoperitoneo (CO₂).',
+        clinicalUse: 'Creación y mantenimiento de puertos herméticos de 5 a 12 mm en colecistectomía, apendicectomía, cirugía bariátrica, colorrectal y ginecología laparoscópica.',
+        anatomy: 'Consta de 4 módulos desmontables: (1) Cánula translúcida roscada de 100 mm con punta biselada a 30° y llave de insuflación Luer-Lock para CO₂; (2) Cabezal de válvula primaria "pico de pato" (cierra automáticamente al retirar pinzas); (3) Tapa de sello universal de silicona 5–12 mm (impide fuga de gas durante la operación); y (4) Obturador/punzón óptico sin cuchilla con aletas dilatadoras atraumáticas.',
+        nursingCare: 'Comprobar que el cabezal y el sello universal estén bien acoplados y la llave de CO₂ cerrada antes de la punción. Al retirar el obturador, verificar la estanqueidad de la válvula pico de pato. Desmontar los 4 módulos para limpieza enzimática si es reutilizable.'
       },
       {
         id: 'pinza-maryland-lap',
@@ -4059,134 +4091,530 @@
       };
     }
 
-    // --- 12. RIÑONERA QUIRÚRGICA HUECA DE ACERO INOXIDABLE ---
+    // --- 12. RIÑONERA QUIRÚRGICA CÓNCAVA DE EMBUTICIÓN PROFUNDA SIN COSTURAS (25 cm / 700 ml) ---
+    let BASIN_ASSETS_CACHE = null;
+
+    function getBasinAssets() {
+      if (BASIN_ASSETS_CACHE) return BASIN_ASSETS_CACHE;
+
+      const basinSteelMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd0d7e0,
+        metalness: 1.0,
+        roughness: 0.20,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.12,
+        envMapIntensity: 1.35,
+        bumpMap: TEX.brushedTex,
+        bumpScale: 0.0014
+      });
+
+      // Escala volumétrica interna grabada (100 ml / 250 ml / 500 ml) en la pared cóncava
+      const gCanvas = document.createElement('canvas');
+      gCanvas.width = 512;
+      gCanvas.height = 512;
+      const gCtx = gCanvas.getContext('2d');
+      gCtx.clearRect(0, 0, 512, 512);
+      gCtx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
+      gCtx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      gCtx.font = 'bold 34px "JetBrains Mono", monospace';
+      gCtx.textAlign = 'left';
+      gCtx.textBaseline = 'middle';
+
+      const marks = [
+        { y: 120, label: '500 ml' },
+        { y: 260, label: '250 ml' },
+        { y: 395, label: '100 ml' }
+      ];
+      marks.forEach(m => {
+        gCtx.lineWidth = 5;
+        gCtx.beginPath();
+        gCtx.moveTo(95, m.y);
+        gCtx.lineTo(255, m.y);
+        gCtx.stroke();
+        gCtx.fillText(m.label, 275, m.y);
+      });
+
+      const gradTex = new THREE.CanvasTexture(gCanvas);
+      gradTex.anisotropy = 8;
+      const gradMat = new THREE.MeshBasicMaterial({
+        map: gradTex,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: -2
+      });
+
+      BASIN_ASSETS_CACHE = { basinSteelMat, gradMat };
+      return BASIN_ASSETS_CACHE;
+    }
+
     function buildBasin() {
       const root = new THREE.Group();
+      const { basinSteelMat, gradMat } = getBasinAssets();
 
-      // Pared perimetral hueca (arriendo de riñonera real con borde redondeado)
-      const outerShape = new THREE.Shape();
-      outerShape.absarc(0, 0, 2.2, 0.25, Math.PI - 0.25, false);
-      outerShape.absarc(0, 0.65, 1.35, Math.PI - 0.35, 0.35, true);
-      outerShape.closePath();
+      // Contorno renal anatómico real C∞ (dos lóbulos amplios redondeados + escotadura cóncava frontal)
+      const cx = 0.0;
+      const cz = 0.24;
+      function kidneyXZ(theta) {
+        const c = Math.cos(theta);
+        const s = Math.sin(theta);
+        const x = 2.52 * c;
+        const indent = 0.56 * Math.exp(-3.3 * c * c);
+        const z = 1.16 * s + indent * (0.42 + 0.58 * (1 - s));
+        return [x, z];
+      }
 
-      const innerHole = new THREE.Path();
-      innerHole.absarc(0, 0, 2.04, 0.28, Math.PI - 0.28, false);
-      innerHole.absarc(0, 0.65, 1.49, Math.PI - 0.38, 0.38, true);
-      innerHole.closePath();
-      outerShape.holes.push(innerHole);
+      // Perfil continuo de embutición profunda (desde centro del fondo cóncavo -> radio sanitario ->
+      // pared interna acampanada 15° -> borde superior enrollado -> pared externa -> base plana)
+      const profile = [
+        // Fondo cóncavo interno
+        { s: 0.03, y: -0.44 },
+        { s: 0.25, y: -0.435 },
+        { s: 0.50, y: -0.422 },
+        { s: 0.66, y: -0.402 },
+        // Radio sanitario interno (sin ángulos vivos)
+        { s: 0.72, y: -0.372 },
+        { s: 0.76, y: -0.320 },
+        { s: 0.785, y: -0.245 },
+        // Pared interna cóncava acampanada hacia afuera
+        { s: 0.83, y: -0.06 },
+        { s: 0.88, y: 0.14 },
+        { s: 0.93, y: 0.34 },
+        { s: 0.96, y: 0.44 },
+        // Pestaña / borde superior enrollado hacia afuera (rolled safety bead rim)
+        { s: 0.985, y: 0.485 },
+        { s: 1.022, y: 0.498 },
+        { s: 1.052, y: 0.475 },
+        { s: 1.054, y: 0.438 },
+        { s: 1.026, y: 0.415 },
+        { s: 1.002, y: 0.412 },
+        // Pared externa acampanada (espesor real de acero ~1.3 mm)
+        { s: 0.965, y: 0.26 },
+        { s: 0.915, y: 0.06 },
+        { s: 0.865, y: -0.14 },
+        { s: 0.822, y: -0.29 },
+        // Radio inferior externo hacia la base plana antideslizante
+        { s: 0.790, y: -0.38 },
+        { s: 0.745, y: -0.445 },
+        { s: 0.680, y: -0.472 },
+        // Base externa plana
+        { s: 0.42, y: -0.475 },
+        { s: 0.03, y: -0.475 }
+      ];
 
-      const wallGeo = new THREE.ExtrudeGeometry(outerShape, {
-        depth: 0.72,
-        bevelEnabled: true,
-        bevelSegments: 4,
-        steps: 1,
-        bevelSize: 0.045,
-        bevelThickness: 0.045
-      });
-      wallGeo.rotateX(Math.PI / 2);
+      const segU = 112;
+      const segK = profile.length;
+      const positions = [];
+      const uvs = [];
+      const indices = [];
 
-      // Base cóncava de la riñonera
-      const baseShape = new THREE.Shape();
-      baseShape.absarc(0, 0, 2.12, 0.25, Math.PI - 0.25, false);
-      baseShape.absarc(0, 0.65, 1.42, Math.PI - 0.35, 0.35, true);
-      baseShape.closePath();
-      const baseGeo = new THREE.ExtrudeGeometry(baseShape, {
-        depth: 0.06,
-        bevelEnabled: true,
-        bevelSegments: 3,
-        bevelSize: 0.04,
-        bevelThickness: 0.03
-      });
-      baseGeo.rotateX(Math.PI / 2);
-      baseGeo.translate(0, -0.68, 0);
+      for (let k = 0; k < segK; k++) {
+        const { s, y } = profile[k];
+        for (let j = 0; j <= segU; j++) {
+          const theta = (j / segU) * Math.PI * 2;
+          const [kx, kz] = kidneyXZ(theta);
+          const px = cx + (kx - cx) * s;
+          const pz = cz + (kz - cz) * s;
+          positions.push(px, y, pz);
+          uvs.push(j / segU, k / (segK - 1));
+        }
+      }
+
+      const stride = segU + 1;
+      for (let k = 0; k < segK - 1; k++) {
+        for (let j = 0; j < segU; j++) {
+          const a = k * stride + j;
+          const b = (k + 1) * stride + j;
+          const c = (k + 1) * stride + (j + 1);
+          const d = k * stride + (j + 1);
+          // T_theta x T_k -> 100% normales hacia afuera en fondo interno, pared cóncava, borde enrollado y exterior
+          indices.push(a, d, b);
+          indices.push(b, d, c);
+        }
+      }
+
+      // Cerrar polos centrales (interior y base externa)
+      const innerCenterIdx = positions.length / 3;
+      positions.push(cx, -0.442, cz);
+      uvs.push(0.5, 0);
+      for (let j = 0; j < segU; j++) {
+        indices.push(innerCenterIdx, j + 1, j);
+      }
+
+      const outerCenterIdx = positions.length / 3;
+      positions.push(cx, -0.476, cz);
+      uvs.push(0.5, 1);
+      const lastRow = (segK - 1) * stride;
+      for (let j = 0; j < segU; j++) {
+        indices.push(outerCenterIdx, lastRow + j, lastRow + j + 1);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+
+      const basinMesh = new THREE.Mesh(geo, basinSteelMat);
+      basinMesh.castShadow = true;
+      basinMesh.receiveShadow = true;
+
+      // Escala volumétrica interior (100 / 250 / 500 ml) adherida a la pared cóncava trasera interna
+      const gradPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.64), gradMat);
+      gradPlane.position.set(0.0, 0.05, 1.205);
+      gradPlane.rotation.y = Math.PI;
+      gradPlane.rotation.x = -0.24;
 
       const basinGroup = new THREE.Group();
-      const wallMesh = new THREE.Mesh(wallGeo, MAT.steelMirror);
-      const baseMesh = new THREE.Mesh(baseGeo, MAT.steelSatin);
-      wallMesh.castShadow = true;
-      baseMesh.castShadow = true;
-      basinGroup.add(wallMesh, baseMesh);
-      basinGroup.position.set(0, 0.32, -1.1);
+      basinGroup.add(basinMesh, gradPlane);
+      basinGroup.rotation.y = Math.PI;
+      basinGroup.position.set(0, -0.10, 0.20);
       root.add(basinGroup);
 
       return {
         root,
+        defaultArticulation: 0.35,
         anchors: {
-          tip: new THREE.Vector3(1.5, 0.2, 0),
-          joint: new THREE.Vector3(0, 0, 0)
+          tip: new THREE.Vector3(0, 0.05, 0.35),
+          joint: new THREE.Vector3(0, -0.1, -0.2)
         },
         updateArticulation: (t) => {
-          root.rotation.x = (t - 0.35) * 0.7;
+          // 0%: apoyada horizontal en mesa Mayo · 35%: inclinada suave mostrando la concavidad y escala · 100%: vista interior completa
+          root.rotation.x = t * 0.92;
         }
       };
     }
 
-    // --- 13. TRÓCAR LAPAROSCÓPICO ---
+    // --- 13. TRÓCAR LAPAROSCÓPICO 10/12 mm EN 4 PARTES DESMONTABLES REALES ---
     function buildTrocar() {
       const root = new THREE.Group();
 
-      const cannula = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.22, 3.2, 28).rotateZ(Math.PI / 2),
-        MAT.clearTrocar
-      );
-      cannula.position.x = 0.6;
-      root.add(cannula);
+      // Materiales calibrados independientes para permitir resaltado interactivo por módulo
+      const matCannulaClear = new THREE.MeshPhysicalMaterial({
+        color: 0xdbeafe,
+        metalness: 0.02,
+        roughness: 0.12,
+        clearcoat: 0.65,
+        transparent: true,
+        opacity: 0.48,
+        side: THREE.DoubleSide
+      });
+      const matCannulaRibs = new THREE.MeshPhysicalMaterial({
+        color: 0x94a3b8,
+        metalness: 0.25,
+        roughness: 0.28,
+        clearcoat: 0.35
+      });
+      const matHousingBody = new THREE.MeshPhysicalMaterial({
+        color: 0xf1f5f9,
+        metalness: 0.05,
+        roughness: 0.32,
+        clearcoat: 0.28
+      });
+      const matHousingDark = new THREE.MeshPhysicalMaterial({
+        color: 0x1e293b,
+        metalness: 0.12,
+        roughness: 0.42
+      });
+      const matDuckbillSilicone = new THREE.MeshPhysicalMaterial({
+        color: 0x14b8a6,
+        metalness: 0.02,
+        roughness: 0.26,
+        transparent: true,
+        opacity: 0.88,
+        side: THREE.DoubleSide
+      });
+      const matUniversalSeal = new THREE.MeshPhysicalMaterial({
+        color: 0x0284c7,
+        metalness: 0.06,
+        roughness: 0.34,
+        clearcoat: 0.24
+      });
+      const matSealMembrane = new THREE.MeshPhysicalMaterial({
+        color: 0x0f172a,
+        metalness: 0.04,
+        roughness: 0.55
+      });
+      const matObturatorHandle = new THREE.MeshPhysicalMaterial({
+        color: 0x0369a1,
+        metalness: 0.06,
+        roughness: 0.32,
+        clearcoat: 0.22
+      });
+      const matObturatorTip = new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        metalness: 0.05,
+        roughness: 0.08,
+        clearcoat: 0.85,
+        transparent: true,
+        opacity: 0.68
+      });
 
-      for (let i = 0; i < 8; i++) {
-        const thread = new THREE.Mesh(
-          new THREE.TorusGeometry(0.23, 0.02, 10, 28).rotateY(Math.PI / 2),
-          MAT.steelSatin
-        );
-        thread.position.x = 0.1 + i * 0.22;
-        root.add(thread);
+      const partMaterials = {
+        cannula: [matCannulaClear, matCannulaRibs],
+        valve: [matHousingBody, matHousingDark, matDuckbillSilicone],
+        seal: [matUniversalSeal, matSealMembrane],
+        obturator: [matObturatorHandle, matObturatorTip]
+      };
+
+      const interactiveParts = [];
+      function tagPart(group, partKey) {
+        group.traverse(child => {
+          if (child.isMesh) {
+            child.userData.trocarPart = partKey;
+            interactiveParts.push(child);
+          }
+        });
       }
 
-      const valveHead = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.46, 0.36, 0.75, 28).rotateZ(Math.PI / 2),
-        MAT.polymerBlack
-      );
-      valveHead.position.x = -1.25;
-      root.add(valveHead);
+      // =====================================================================
+      // PARTE 1: CÁNULA EXTERNA ROSCADA (100 mm) + PUNTA BISELADA 30° + LLAVE CO₂
+      // =====================================================================
+      const cannulaGroup = new THREE.Group();
 
-      const stopcock = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.08, 0.08, 0.55, 16),
-        MAT.polymerBlue
+      // Tubo hueco translúcido de policarbonato (pared real con canal interno)
+      const cannulaOuter = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.225, 0.225, 2.85, 32, 1, true).rotateZ(Math.PI / 2),
+        matCannulaClear
       );
-      stopcock.position.set(-1.25, 0.55, 0);
-      const stopcockLever = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.06, 0.09), MAT.polymerBlue);
-      stopcockLever.position.set(-1.12, 0.80, 0);
-      const sealRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.36, 0.045, 12, 28).rotateY(Math.PI / 2),
+      cannulaOuter.position.x = 0.85;
+      const cannulaInner = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.185, 0.185, 2.85, 28, 1, true).rotateZ(Math.PI / 2),
+        matCannulaClear
+      );
+      cannulaInner.position.x = 0.85;
+      cannulaGroup.add(cannulaOuter, cannulaInner);
+
+      // Punta distal biselada atraumática a 30° (corte oblicuo característico de cánula real)
+      const bevelRingPts = [];
+      for (let i = 0; i <= 28; i++) {
+        const a = (i / 28) * Math.PI * 2;
+        const y = Math.cos(a) * 0.205;
+        const z = Math.sin(a) * 0.205;
+        const x = 2.275 + Math.cos(a) * 0.115; // Bisel a ~30°
+        bevelRingPts.push(new THREE.Vector3(x, y, z));
+      }
+      const bevelRim = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bevelRingPts, true), 36, 0.020, 10, true),
+        matCannulaRibs
+      );
+      cannulaGroup.add(bevelRim);
+
+      // Rosca helicoidal / anillos integrados de fijación en pared abdominal (stability threads)
+      for (let i = 0; i < 11; i++) {
+        const rib = new THREE.Mesh(
+          new THREE.TorusGeometry(0.232, 0.018, 10, 32).rotateY(Math.PI / 2),
+          matCannulaRibs
+        );
+        rib.position.x = 0.05 + i * 0.175;
+        rib.rotation.z = 0.09; // Inclinación helicoidal de rosca
+        cannulaGroup.add(rib);
+      }
+
+      // Collarín proximal de acople tipo bayoneta para el cabezal de válvula
+      const cannulaCollar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.25, 0.34, 28).rotateZ(Math.PI / 2),
+        matHousingDark
+      );
+      cannulaCollar.position.x = -0.68;
+      const bayonetRim = new THREE.Mesh(
+        new THREE.TorusGeometry(0.325, 0.028, 12, 28).rotateY(Math.PI / 2),
         MAT.steelSatin
       );
-      sealRing.position.x = -1.62;
-      root.add(stopcock, stopcockLever, sealRing);
+      bayonetRim.position.x = -0.84;
+      cannulaGroup.add(cannulaCollar, bayonetRim);
 
+      // Llave de insuflación Luer-Lock lateral para gas CO₂ (con palanca giratoria)
+      const stopcockGroup = new THREE.Group();
+      const luerStem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.068, 0.082, 0.42, 18),
+        matHousingBody
+      );
+      luerStem.position.y = 0.44;
+      const luerTip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.085, 0.065, 0.14, 18),
+        MAT.steelSatin
+      );
+      luerTip.position.y = 0.68;
+      const valveTap = new THREE.Group();
+      const tapDrum = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.092, 0.092, 0.14, 18).rotateX(Math.PI / 2),
+        matUniversalSeal
+      );
+      const tapLever = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.055, 0.075),
+        matUniversalSeal
+      );
+      tapLever.position.x = 0.12;
+      valveTap.add(tapDrum, tapLever);
+      valveTap.position.set(0, 0.46, 0.08);
+      stopcockGroup.add(luerStem, luerTip, valveTap);
+      stopcockGroup.position.set(-0.68, 0, 0);
+      cannulaGroup.add(stopcockGroup);
+
+      tagPart(cannulaGroup, 'cannula');
+      root.add(cannulaGroup);
+
+      // =====================================================================
+      // PARTE 2: CABEZAL DESMONTABLE + VÁLVULA INTERNA "PICO DE PATO" (DUCKBILL)
+      // =====================================================================
+      const valveHousingGroup = new THREE.Group();
+
+      // Carcasa cilíndrica escalonada blanca/gris con pestañas laterales de desmontaje rápido
+      const housingMain = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.36, 0.56, 32).rotateZ(Math.PI / 2),
+        matHousingBody
+      );
+      housingMain.position.x = -1.16;
+      const oRingSeal = new THREE.Mesh(
+        new THREE.TorusGeometry(0.30, 0.028, 12, 28).rotateY(Math.PI / 2),
+        matHousingDark
+      );
+      oRingSeal.position.x = -0.87;
+      valveHousingGroup.add(housingMain, oRingSeal);
+
+      // Pestañas laterales ergonómicas para desacoplar el cabezal y extraer piezas quirúrgicas
+      [-0.43, 0.43].forEach(zTab => {
+        const tab = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.12), matHousingDark);
+        tab.position.set(-1.14, 0, zTab);
+        valveHousingGroup.add(tab);
+      });
+
+      // Válvula primaria antireflujo "Pico de Pato" (Duckbill Valve) de silicona turquesa visible en el frente
+      const duckUpper = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.032, 0.24), matDuckbillSilicone);
+      duckUpper.position.set(-0.74, 0.055, 0);
+      duckUpper.rotation.z = -0.32;
+      const duckLower = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.032, 0.24), matDuckbillSilicone);
+      duckLower.position.set(-0.74, -0.055, 0);
+      duckLower.rotation.z = 0.32;
+      const duckBaseRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.032, 12, 24).rotateY(Math.PI / 2),
+        matDuckbillSilicone
+      );
+      duckBaseRing.position.x = -0.90;
+      valveHousingGroup.add(duckUpper, duckLower, duckBaseRing);
+
+      tagPart(valveHousingGroup, 'valve');
+      root.add(valveHousingGroup);
+
+      // =====================================================================
+      // PARTE 3: SELLO UNIVERSAL REDUCTOR 5–12 mm (TAPA DE DIAFRAGMA DE SILICONA)
+      // =====================================================================
+      const universalSealGroup = new THREE.Group();
+
+      const sealCapRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.43, 0.22, 32).rotateZ(Math.PI / 2),
+        matUniversalSeal
+      );
+      sealCapRing.position.x = -1.56;
+      const sealLip = new THREE.Mesh(
+        new THREE.TorusGeometry(0.44, 0.032, 12, 32).rotateY(Math.PI / 2),
+        matHousingDark
+      );
+      sealLip.position.x = -1.45;
+      // Diafragma central flexible con orificio elástico adaptable 5–12 mm
+      const diaphragm = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.31, 0.31, 0.06, 28).rotateZ(Math.PI / 2),
+        matSealMembrane
+      );
+      diaphragm.position.x = -1.66;
+      const irisRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.15, 0.025, 10, 24).rotateY(Math.PI / 2),
+        matDuckbillSilicone
+      );
+      irisRing.position.x = -1.68;
+
+      universalSealGroup.add(sealCapRing, sealLip, diaphragm, irisRing);
+      tagPart(universalSealGroup, 'seal');
+      root.add(universalSealGroup);
+
+      // =====================================================================
+      // PARTE 4: OBTURADOR / PUNZÓN DILATADOR ÓPTICO (BLADELESS OPTICAL TIP)
+      // =====================================================================
       const obturatorGroup = new THREE.Group();
-      const rod = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.16, 3.8, 24).rotateZ(Math.PI / 2),
-        MAT.steelMirror
+
+      // Vástago cilíndrico rígido con canal óptico interno
+      const obtShaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.155, 0.155, 3.85, 28).rotateZ(Math.PI / 2),
+        MAYO_SATIN_STEEL
       );
-      rod.position.x = 0.45;
-      const tip = new THREE.Mesh(
-        new THREE.ConeGeometry(0.17, 0.48, 3).rotateZ(-Math.PI / 2),
-        MAT.steelMirror
+      obtShaft.position.x = 0.25;
+
+      // Punta dilatadora óptica transparente sin cuchilla + 2 aletas separadoras de fascia
+      const obtCone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.165, 0.56, 24).rotateZ(-Math.PI / 2),
+        matObturatorTip
       );
-      tip.position.x = 2.58;
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 18), MAT.polymerBlue);
-      cap.scale.set(0.7, 1.1, 1.1);
-      cap.position.x = -1.78;
-      obturatorGroup.add(rod, tip, cap);
+      obtCone.position.x = 2.45;
+      const fin1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.024, 0.34), matObturatorTip);
+      fin1.position.x = 2.34;
+      const fin2 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.024), matObturatorTip);
+      fin2.position.x = 2.34;
+
+      // Empuñadura palmar ergonómica con aletas laterales y puerto proximal para óptica de 0°
+      const palmCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.44, 28, 20),
+        matObturatorHandle
+      );
+      palmCap.scale.set(0.62, 1.12, 1.18);
+      palmCap.position.x = -1.88;
+      const palmCollar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.38, 0.22, 28).rotateZ(Math.PI / 2),
+        matHousingBody
+      );
+      palmCollar.position.x = -1.72;
+      const scopeEntryPort = new THREE.Mesh(
+        new THREE.TorusGeometry(0.16, 0.032, 12, 24).rotateY(Math.PI / 2),
+        matHousingDark
+      );
+      scopeEntryPort.position.x = -2.15;
+
+      obturatorGroup.add(obtShaft, obtCone, fin1, fin2, palmCollar, palmCap, scopeEntryPort);
+      tagPart(obturatorGroup, 'obturator');
       root.add(obturatorGroup);
+
+      root.position.set(0.30, 0.15, 0);
+
+      let highlightedPart = 'all';
+
+      function highlightTrocarPart(partKey) {
+        highlightedPart = partKey;
+        Object.entries(partMaterials).forEach(([key, mats]) => {
+          const isTarget = partKey === key;
+          mats.forEach(m => {
+            if (m.emissive) {
+              m.emissive.setHex(isTarget ? 0x0284c7 : 0x000000);
+              m.emissiveIntensity = isTarget ? 0.38 : 0.0;
+            }
+          });
+        });
+      }
 
       return {
         root,
+        defaultArticulation: 0.0,
+        interactiveButtons: interactiveParts,
+        highlightTrocarPart,
+        getHighlightedPart: () => highlightedPart,
         anchors: {
-          tip: new THREE.Vector3(2.45, 0, 0),
-          joint: new THREE.Vector3(-1.25, 0.2, 0)
+          tip: new THREE.Vector3(2.45, 0.15, 0),
+          joint: new THREE.Vector3(-0.85, 0.25, 0)
         },
         updateArticulation: (t) => {
-          obturatorGroup.position.x = -t * 1.45;
+          // Despiece progresivo realista:
+          // Fase 1 (0%..45%): Se retira primero el obturador/punzón hacia atrás (tal como ocurre tras entrar al abdomen).
+          // Fase 2 (45%..100%): Se separan axialmente los 4 módulos desmontables (Cánula -> Válvula -> Sello -> Obturador).
+          const phase1 = Math.min(1, t / 0.45);
+          const phase2 = Math.max(0, (t - 0.45) / 0.55);
+
+          cannulaGroup.position.x = phase2 * 0.72;
+          valveHousingGroup.position.x = -phase2 * 0.32;
+          universalSealGroup.position.x = -phase2 * 1.08;
+          obturatorGroup.position.x = -phase1 * 1.15 - phase2 * 1.55;
+
+          // Girar ligeramente la llave de insuflación CO₂ al retirar el obturador (simulando apertura de flujo)
+          valveTap.rotation.z = phase1 * (Math.PI / 2);
         }
       };
     }
@@ -5217,6 +5645,21 @@
       articulationLabel.textContent = inst.articulationName || 'Abrir / Cerrar';
       updateDeliveryVideoPiP(inst);
       updateEsuPanelVisibility(inst);
+      updateTrocarPanelVisibility(inst);
+
+      const trocarFichaExtra = inst.builder === 'trocar' ? `
+        <div class="space-y-2">
+          <h5 class="text-[11px] font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-diagram-project"></i> ¿Cómo funciona el Trócar? (4 pasos)
+          </h5>
+          <div class="rounded-xl p-3 bg-sky-500/10 border border-sky-400/25 space-y-1.5 text-[11px] text-slate-200">
+            <p><b class="text-sky-300">1. Punción controlada:</b> Con las 4 partes ensambladas (0%), el <b>obturador</b> dilata la pared abdominal sin cortar fibras musculares hasta entrar a la cavidad peritoneal.</p>
+            <p><b class="text-teal-300">2. Retiro del punzón:</b> Se extrae el obturador dejando la <b>cánula roscada</b> anclada a la fascia; la <b>válvula pico de pato</b> se cierra al instante para que no escape gas.</p>
+            <p><b class="text-indigo-300">3. Neumoperitoneo:</b> Se conecta la manguera a la <b>llave Luer-Lock</b> para insuflar CO₂ (12–15 mmHg) y crear espacio de trabajo seguro.</p>
+            <p><b class="text-amber-300">4. Paso hermético:</b> El <b>sello universal (5–12 mm)</b> abraza la caña de ópticas y pinzas laparoscópicas manteniendo el abdomen sellado durante toda la cirugía.</p>
+          </div>
+        </div>
+      ` : '';
 
       const esuFichaExtra = inst.builder === 'electrosurgical' ? `
         <div class="space-y-2">
@@ -5253,6 +5696,7 @@
         </div>
 
         ${esuFichaExtra}
+        ${trocarFichaExtra}
 
         <div class="space-y-1.5">
           <h5 class="text-[11px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
@@ -5819,7 +6263,103 @@
         const current = currentModelObj.getEsuMode ? currentModelObj.getEsuMode() : 'off';
         applyEsuModeUI(current === clickedAction ? 'off' : clickedAction);
         showToast(clickedAction === 'cut' ? 'Botón Amarillo activado: CORTE PURO (CUT)' : 'Botón Azul activado: COAGULACIÓN (COAG)');
+      } else if (hits.length > 0 && hits[0].object.userData.trocarPart) {
+        const clickedPart = hits[0].object.userData.trocarPart;
+        selectTrocarPartUI(clickedPart, true);
       }
+    });
+
+    // =========================================================================
+    // 4.3 EXPLORADOR INTERACTIVO DE PARTES DESMONTABLES DEL TRÓCAR LAPAROSCÓPICO
+    // =========================================================================
+    const trocarPanel = document.getElementById('trocar-controls-panel');
+    const trocarPartInfo = document.getElementById('trocar-part-info');
+    const TROCAR_PART_DESCRIPTIONS = {
+      overview: `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sky-300">¿Cómo funciona el Trócar Laparoscópico?</span>
+          <span class="text-[9px] font-mono text-slate-400">4 módulos</span>
+        </div>
+        <p class="text-slate-300">Actúa como un <b>puerto hermético</b> a través de la pared abdominal: el <b>obturador</b> abre el paso, se retira, la <b>válvula pico de pato</b> y el <b>sello 5–12 mm</b> retienen el CO₂ (12–15 mmHg) y la <b>cánula roscada</b> queda fija para meter óptica y pinzas. Haz clic en una pieza o pulsa <b>Despiece</b>.</p>
+      `,
+      cannula: `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sky-300">1. Cánula Externa Roscada + Llave CO₂</span>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200">Ø 10/12 mm · 100 mm</span>
+        </div>
+        <p class="text-slate-200"><b>Función:</b> Tubo translúcido con <b>punta biselada a 30°</b> y anillos de fijación que evitan que el puerto se salga al mover las pinzas. Incorpora la <b>llave Luer-Lock lateral</b> para insuflar o evacuar gas CO₂.</p>
+      `,
+      valve: `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-teal-300">2. Cabezal y Válvula "Pico de Pato" (Duckbill)</span>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-200">Antireflujo CO₂</span>
+        </div>
+        <p class="text-slate-200"><b>Función:</b> Válvula interna unidireccional de silicona que se <b>cierra automáticamente</b> cuando no hay ningún instrumento dentro, impidiendo la pérdida del neumoperitoneo. Se desacopla rápido para extraer piezas (vesícula, apéndice).</p>
+      `,
+      seal: `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-indigo-300">3. Sello Universal Reductor (5–12 mm)</span>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200">Diafragma Iris</span>
+        </div>
+        <p class="text-slate-200"><b>Función:</b> Tapa superior con membrana elástica que <b>abraza herméticamente</b> cualquier instrumental de 5 a 12 mm mientras está introducido, evitando fugas de CO₂ sin cambiar reductores externos.</p>
+      `,
+      obturator: `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-amber-300">4. Obturador / Punzón Dilatador Óptico</span>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200">Sin Cuchilla</span>
+        </div>
+        <p class="text-slate-200"><b>Función:</b> Se introduce por la cánula para atravesar la pared abdominal; su <b>punta transparente con aletas</b> separa fibras musculares (no las corta) permitiendo visión directa con óptica de 0°. Una vez dentro, <b>se retira por completo</b>.</p>
+      `
+    };
+
+    function selectTrocarPartUI(partKey, autoExplode = false) {
+      if (autoExplode && articulationValue < 0.75) {
+        updateArticulationUI(0.95);
+      }
+      if (currentModelObj && currentModelObj.highlightTrocarPart) {
+        currentModelObj.highlightTrocarPart(partKey === 'overview' ? 'all' : partKey);
+      }
+      trocarPartInfo.innerHTML = TROCAR_PART_DESCRIPTIONS[partKey] || TROCAR_PART_DESCRIPTIONS.overview;
+      document.querySelectorAll('.trocar-part-btn').forEach(btn => {
+        const active = btn.dataset.trocarPart === partKey;
+        btn.className = active
+          ? 'trocar-part-btn px-2 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400 text-white text-[10px] font-bold shadow transition text-left flex items-center gap-1.5'
+          : 'trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5';
+      });
+    }
+
+    function updateTrocarPanelVisibility(inst) {
+      const isTrocar = inst && inst.builder === 'trocar';
+      trocarPanel.classList.toggle('hidden', !isTrocar);
+      if (isTrocar) {
+        selectTrocarPartUI('overview', false);
+      }
+    }
+
+    document.querySelectorAll('.trocar-part-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.trocarPart;
+        const current = currentModelObj && currentModelObj.getHighlightedPart ? currentModelObj.getHighlightedPart() : 'all';
+        if (current === key) {
+          selectTrocarPartUI('overview', false);
+        } else {
+          selectTrocarPartUI(key, true);
+        }
+      });
+    });
+
+    document.querySelectorAll('.trocar-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.trocarView;
+        if (view === 'assembled') {
+          updateArticulationUI(0.0);
+          selectTrocarPartUI('overview', false);
+          showToast('Trócar ensamblado listo para punción');
+        } else {
+          updateArticulationUI(1.0);
+          showToast('Vista explosionada: 4 partes desmontables');
+        }
+      });
     });
 
     window.addEventListener('resize', () => {
