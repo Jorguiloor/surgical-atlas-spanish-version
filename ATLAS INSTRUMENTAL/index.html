@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atlas Fotográfico 3D de Instrumental Quirúrgico — Grado Catálogo</title>
+  <meta name="description" content="Atlas interactivo 3D de 46 instrumentos quirúrgicos con fotorealismo PBR, fichas clínicas, cinemática articulada y guía de entrega en quirófano." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Cpath d='M7 24l10-10 3 3-10 10H7v-3zm11-11l5-5c1.5-1.5 3.5 0 2 2l-4 4-3-1z' fill='%23fff'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -12,10 +14,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Three.js, OrbitControls & GLTFLoader (r128) -->
+  <!-- Three.js & OrbitControls (r128) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <script>
     tailwind.config = {
@@ -113,8 +114,12 @@
       <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 transition" aria-label="Abrir catálogo">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center shadow-lg shadow-sky-500/25">
-        <i class="fa-solid fa-scalpel text-white text-base"></i>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20l9.5-9.5" />
+          <path d="M13.5 10.5l4.2-4.2c.9-.9 2.4-.9 3.3 0s.9 2.4 0 3.3l-4.2 4.2" />
+          <path d="M4 20h4.5l6.5-6.5-3-3L4 18.5V20z" fill="currentColor" fill-opacity="0.25" />
+        </svg>
       </div>
       <div>
         <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-2">
@@ -153,7 +158,7 @@
   <div class="flex-1 flex overflow-hidden relative">
 
     <!-- LEFT SIDEBAR: Catalog & Filters -->
-    <aside id="catalog-sidebar" class="fixed lg:static inset-y-0 left-0 top-14 lg:top-0 z-20 w-80 sm:w-88 bg-surgical-900 border-r border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+    <aside id="catalog-sidebar" class="fixed lg:static inset-y-0 left-0 top-14 lg:top-0 z-20 w-80 bg-surgical-900 border-r border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
       <div class="p-3 border-b border-slate-800 space-y-2.5 bg-surgical-900/95">
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -195,7 +200,7 @@
     </aside>
 
     <!-- Backdrop for mobile drawer -->
-    <div id="mobile-backdrop" class="hidden fixed inset-0 bg-black/60 z-10 lg:hidden backdrop-blur-xs"></div>
+    <div id="mobile-backdrop" class="hidden fixed inset-0 bg-black/60 z-10 xl:hidden backdrop-blur-sm"></div>
 
     <!-- CENTER VIEWPORT: Interactive 3D Photo-Studio Canvas -->
     <main class="flex-1 relative flex flex-col overflow-hidden env-drape" id="canvas-container">
@@ -257,36 +262,50 @@
           <div id="esu-mode-info" class="rounded-xl p-2.5 bg-surgical-950/90 border border-slate-800 text-[11px] leading-snug text-slate-200 space-y-1"></div>
         </div>
 
+        <!-- Restore pill when user hides the Trocar panel -->
+        <button id="trocar-show-pill" class="hidden self-start pointer-events-auto px-2.5 py-1 rounded-xl bg-surgical-900/92 hover:bg-slate-800 border border-teal-500/40 text-teal-300 text-[10px] font-mono shadow-lg backdrop-blur-md transition flex items-center gap-1.5">
+          <i class="fa-solid fa-cubes-stacked text-sky-400"></i> Mostrar Partes del Trócar
+        </button>
+
         <!-- Interactive Laparoscopic Trocar Detachable Parts & How-It-Works Panel (Only visible for Trócar) -->
-        <div id="trocar-controls-panel" class="hidden bg-surgical-900/92 backdrop-blur-md border border-slate-700/90 rounded-2xl p-3 shadow-2xl pointer-events-auto space-y-2 transition-all">
+        <div id="trocar-controls-panel" class="hidden bg-surgical-900/92 backdrop-blur-md border border-slate-700/90 rounded-2xl p-2.5 shadow-2xl pointer-events-auto space-y-2 transition-all max-w-md">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-teal-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-cubes-stacked text-sky-400"></i> Partes Desmontables del Trócar (10/12 mm)
+            <span class="text-[10px] font-mono uppercase tracking-wider text-teal-300 flex items-center gap-1.5 truncate">
+              <i class="fa-solid fa-cubes-stacked text-sky-400 shrink-0"></i>
+              <span class="truncate">Partes del Trócar (10/12 mm)</span>
             </span>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 shrink-0">
               <button data-trocar-view="assembled" class="trocar-view-btn px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[9px] font-mono text-slate-200 transition">Ensamblado</button>
               <button data-trocar-view="exploded" class="trocar-view-btn px-2 py-0.5 rounded-md bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/60 text-[9px] font-mono text-sky-200 transition">Despiece</button>
+              <button id="trocar-collapse-btn" title="Compactar / Expandir panel" aria-label="Compactar o expandir panel del trócar" class="w-5 h-5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 hover:text-white text-[9px] flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-up"></i>
+              </button>
+              <button id="trocar-hide-btn" title="Ocultar panel" aria-label="Ocultar panel del trócar" class="w-5 h-5 rounded-md bg-slate-800 hover:bg-rose-500/30 border border-slate-600 hover:border-rose-400/60 text-slate-300 hover:text-rose-200 text-[9px] flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button data-trocar-part="cannula" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded-md bg-sky-500/20 text-sky-300 font-mono text-[9px] flex items-center justify-center shrink-0">1</span>
-              <span class="truncate">Cánula + Llave CO₂</span>
-            </button>
-            <button data-trocar-part="valve" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded-md bg-teal-500/20 text-teal-300 font-mono text-[9px] flex items-center justify-center shrink-0">2</span>
-              <span class="truncate">Válvula Pico de Pato</span>
-            </button>
-            <button data-trocar-part="seal" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-[9px] flex items-center justify-center shrink-0">3</span>
-              <span class="truncate">Sello Universal 5–12 mm</span>
-            </button>
-            <button data-trocar-part="obturator" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded-md bg-amber-500/20 text-amber-300 font-mono text-[9px] flex items-center justify-center shrink-0">4</span>
-              <span class="truncate">Obturador Óptico</span>
-            </button>
+          <div id="trocar-panel-body" class="space-y-2">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-trocar-part="cannula" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-md bg-sky-500/20 text-sky-300 font-mono text-[9px] flex items-center justify-center shrink-0">1</span>
+                <span class="truncate">Cánula + Llave CO₂</span>
+              </button>
+              <button data-trocar-part="valve" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-md bg-teal-500/20 text-teal-300 font-mono text-[9px] flex items-center justify-center shrink-0">2</span>
+                <span class="truncate">Válvula Pico de Pato</span>
+              </button>
+              <button data-trocar-part="seal" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-[9px] flex items-center justify-center shrink-0">3</span>
+                <span class="truncate">Sello Universal 5–12 mm</span>
+              </button>
+              <button data-trocar-part="obturator" class="trocar-part-btn px-2 py-1.5 rounded-xl bg-surgical-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-semibold transition text-left flex items-center gap-1.5">
+                <span class="w-4 h-4 rounded-md bg-amber-500/20 text-amber-300 font-mono text-[9px] flex items-center justify-center shrink-0">4</span>
+                <span class="truncate">Obturador Óptico</span>
+              </button>
+            </div>
+            <div id="trocar-part-info" class="rounded-xl p-2.5 bg-surgical-950/90 border border-slate-800 text-[11px] leading-snug text-slate-200 space-y-1"></div>
           </div>
-          <div id="trocar-part-info" class="rounded-xl p-2.5 bg-surgical-950/90 border border-slate-800 text-[11px] leading-snug text-slate-200 space-y-1"></div>
         </div>
       </div>
 
@@ -357,13 +376,13 @@
         <div class="bg-surgical-900/92 backdrop-blur-md border border-slate-700/90 rounded-2xl px-4 py-2.5 shadow-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
           
           <!-- Articulation Slider -->
-          <div class="flex items-center gap-2.5 flex-1 min-w-[210px]">
-            <button id="btn-toggle-articulation" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-medium flex items-center gap-1.5 transition shrink-0">
+          <div class="flex items-center gap-2 flex-1 min-w-0">
+            <button id="btn-toggle-articulation" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-medium flex items-center gap-1.5 transition shrink-0 whitespace-nowrap">
               <i class="fa-solid fa-scissors"></i>
               <span id="articulation-label">Abrir / Cerrar</span>
             </button>
-            <input type="range" id="articulation-slider" min="0" max="100" value="35" class="w-full" aria-label="Apertura de articulación">
-            <span id="articulation-pct" class="text-[11px] font-mono text-slate-300 w-9 text-right">35%</span>
+            <input type="range" id="articulation-slider" min="0" max="100" value="35" class="flex-1 min-w-[90px]" aria-label="Apertura de articulación">
+            <span id="articulation-pct" class="text-[11px] font-mono text-slate-300 w-9 text-right shrink-0">35%</span>
           </div>
 
           <!-- Mobile Camera & Env Buttons -->
@@ -1205,6 +1224,19 @@
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.85;
 
+    let needsRender = true;
+    const requestRender = () => { needsRender = true; };
+    controls.addEventListener('change', requestRender);
+
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (typeof showToast === 'function') showToast('Contexto 3D pausado por GPU — restaurando...');
+    }, false);
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      requestRender();
+      if (typeof showToast === 'function') showToast('Vista 3D restaurada');
+    }, false);
+
     // 2.1 ENTORNO HDRI DE ALTO CONTRASTE PARA FOTOREALISMO METÁLICO (ESTILO ESTUDIO SKETCHFAB/BLENDER)
     function createPhotoStudioEnvironment() {
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -1275,6 +1307,12 @@
       envScene.add(lowerDrape);
 
       const rt = pmremGenerator.fromScene(envScene, 0.02);
+      envScene.traverse(child => {
+        if (child.isMesh) {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) child.material.dispose();
+        }
+      });
       pmremGenerator.dispose();
       return rt.texture;
     }
@@ -1532,12 +1570,21 @@
 
     // Regla centimetrada de referencia fotográfica
     const rulerGroup = new THREE.Group();
+    const RULER_MATS = {
+      base: MAT.steelSatin.clone(),
+      tick: MAT.steelDarkPivot.clone()
+    };
+
     function buildScaleRuler(lengthCm = 15) {
-      while (rulerGroup.children.length) rulerGroup.remove(rulerGroup.children[0]);
+      while (rulerGroup.children.length) {
+        const ch = rulerGroup.children[0];
+        rulerGroup.remove(ch);
+        if (ch.isMesh && ch.geometry) ch.geometry.dispose();
+      }
       const worldLen = 5.4;
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(worldLen + 0.35, 0.024, 0.40),
-        MAT.steelSatin
+        RULER_MATS.base
       );
       base.position.set(0, -1.335, 1.75);
       base.receiveShadow = true;
@@ -1550,7 +1597,7 @@
         const isMajor = i % 5 === 0 || i === steps;
         const tick = new THREE.Mesh(
           new THREE.BoxGeometry(0.016, 0.028, isMajor ? 0.24 : 0.13),
-          MAT.steelDarkPivot
+          RULER_MATS.tick
         );
         tick.position.set(x, -1.320, 1.75 - (isMajor ? 0.06 : 0.11));
         rulerGroup.add(tick);
@@ -2645,6 +2692,8 @@
         ptfeSleeveMat,
         cutBtnMat,
         coagBtnMat,
+        arcCoreMat: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 }),
+        arcHaloMat: new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.38, depthWrite: false }),
         cutLabelMat: makeButtonLabelMat('CUT', true),
         coagLabelMat: makeButtonLabelMat('COAG', false),
         sideLabelMat
@@ -2769,10 +2818,17 @@
         ptfeSleeveMat,
         cutBtnMat,
         coagBtnMat,
+        arcCoreMat,
+        arcHaloMat,
         cutLabelMat,
         coagLabelMat,
         sideLabelMat
       } = getElectrosurgicalAssets();
+
+      arcCoreMat.color.setHex(0xffffff);
+      arcCoreMat.opacity = 0.95;
+      arcHaloMat.color.setHex(0xfacc15);
+      arcHaloMat.opacity = 0.38;
 
       cutBtnMat.emissive.setHex(0x000000);
       cutBtnMat.emissiveIntensity = 0;
@@ -2917,8 +2973,6 @@
 
       // Corona visual de radiofrecuencia / arco térmico en la punta activa de la espátula
       const arcGroup = new THREE.Group();
-      const arcCoreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 });
-      const arcHaloMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.38, depthWrite: false });
       const arcCore = new THREE.Mesh(new THREE.SphereGeometry(0.036, 16, 16), arcCoreMat);
       const arcHalo = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 20), arcHaloMat);
       arcHalo.scale.set(1.35, 0.85, 1.05);
@@ -4709,69 +4763,95 @@
     }
 
     // --- 13. TRÓCAR LAPAROSCÓPICO 10/12 mm EN 4 PARTES DESMONTABLES REALES ---
+    let TROCAR_ASSETS_CACHE = null;
+
+    function getTrocarAssets() {
+      if (TROCAR_ASSETS_CACHE) return TROCAR_ASSETS_CACHE;
+      // Materiales calibrados independientes cacheados para evitar fugas de VRAM
+      TROCAR_ASSETS_CACHE = {
+        matCannulaClear: new THREE.MeshPhysicalMaterial({
+          color: 0xdbeafe,
+          metalness: 0.02,
+          roughness: 0.12,
+          clearcoat: 0.65,
+          transparent: true,
+          opacity: 0.48,
+          side: THREE.DoubleSide
+        }),
+        matCannulaRibs: new THREE.MeshPhysicalMaterial({
+          color: 0x94a3b8,
+          metalness: 0.25,
+          roughness: 0.28,
+          clearcoat: 0.35
+        }),
+        matHousingBody: new THREE.MeshPhysicalMaterial({
+          color: 0xf1f5f9,
+          metalness: 0.05,
+          roughness: 0.32,
+          clearcoat: 0.28
+        }),
+        matHousingDark: new THREE.MeshPhysicalMaterial({
+          color: 0x1e293b,
+          metalness: 0.12,
+          roughness: 0.42
+        }),
+        matDuckbillSilicone: new THREE.MeshPhysicalMaterial({
+          color: 0x14b8a6,
+          metalness: 0.02,
+          roughness: 0.26,
+          transparent: true,
+          opacity: 0.88,
+          side: THREE.DoubleSide
+        }),
+        matUniversalSeal: new THREE.MeshPhysicalMaterial({
+          color: 0x0284c7,
+          metalness: 0.06,
+          roughness: 0.34,
+          clearcoat: 0.24
+        }),
+        matSealMembrane: new THREE.MeshPhysicalMaterial({
+          color: 0x0f172a,
+          metalness: 0.04,
+          roughness: 0.55
+        }),
+        matObturatorHandle: new THREE.MeshPhysicalMaterial({
+          color: 0x0369a1,
+          metalness: 0.06,
+          roughness: 0.32,
+          clearcoat: 0.22
+        }),
+        matObturatorTip: new THREE.MeshPhysicalMaterial({
+          color: 0xe0f2fe,
+          metalness: 0.05,
+          roughness: 0.08,
+          clearcoat: 0.85,
+          transparent: true,
+          opacity: 0.68
+        })
+      };
+      return TROCAR_ASSETS_CACHE;
+    }
+
     function buildTrocar() {
       const root = new THREE.Group();
-
-      // Materiales calibrados independientes para permitir resaltado interactivo por módulo
-      const matCannulaClear = new THREE.MeshPhysicalMaterial({
-        color: 0xdbeafe,
-        metalness: 0.02,
-        roughness: 0.12,
-        clearcoat: 0.65,
-        transparent: true,
-        opacity: 0.48,
-        side: THREE.DoubleSide
+      const trocarMats = getTrocarAssets();
+      Object.values(trocarMats).forEach(m => {
+        if (m.emissive) {
+          m.emissive.setHex(0x000000);
+          m.emissiveIntensity = 0.0;
+        }
       });
-      const matCannulaRibs = new THREE.MeshPhysicalMaterial({
-        color: 0x94a3b8,
-        metalness: 0.25,
-        roughness: 0.28,
-        clearcoat: 0.35
-      });
-      const matHousingBody = new THREE.MeshPhysicalMaterial({
-        color: 0xf1f5f9,
-        metalness: 0.05,
-        roughness: 0.32,
-        clearcoat: 0.28
-      });
-      const matHousingDark = new THREE.MeshPhysicalMaterial({
-        color: 0x1e293b,
-        metalness: 0.12,
-        roughness: 0.42
-      });
-      const matDuckbillSilicone = new THREE.MeshPhysicalMaterial({
-        color: 0x14b8a6,
-        metalness: 0.02,
-        roughness: 0.26,
-        transparent: true,
-        opacity: 0.88,
-        side: THREE.DoubleSide
-      });
-      const matUniversalSeal = new THREE.MeshPhysicalMaterial({
-        color: 0x0284c7,
-        metalness: 0.06,
-        roughness: 0.34,
-        clearcoat: 0.24
-      });
-      const matSealMembrane = new THREE.MeshPhysicalMaterial({
-        color: 0x0f172a,
-        metalness: 0.04,
-        roughness: 0.55
-      });
-      const matObturatorHandle = new THREE.MeshPhysicalMaterial({
-        color: 0x0369a1,
-        metalness: 0.06,
-        roughness: 0.32,
-        clearcoat: 0.22
-      });
-      const matObturatorTip = new THREE.MeshPhysicalMaterial({
-        color: 0xe0f2fe,
-        metalness: 0.05,
-        roughness: 0.08,
-        clearcoat: 0.85,
-        transparent: true,
-        opacity: 0.68
-      });
+      const {
+        matCannulaClear,
+        matCannulaRibs,
+        matHousingBody,
+        matHousingDark,
+        matDuckbillSilicone,
+        matUniversalSeal,
+        matSealMembrane,
+        matObturatorHandle,
+        matObturatorTip
+      } = trocarMats;
 
       const partMaterials = {
         cannula: [matCannulaClear, matCannulaRibs],
@@ -6107,6 +6187,12 @@
         </div>
       ` : '';
 
+      // URL hash persistence (#INST-XX) so F5 restores the active instrument
+      if (inst && inst.code && window.location.hash !== '#' + inst.code) {
+        try { history.replaceState(null, '', '#' + inst.code); } catch (_) {}
+      }
+      requestRender();
+
       document.getElementById('clinical-content').innerHTML = `
         <div class="bg-surgical-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
@@ -6505,6 +6591,8 @@
       const primarySrc = `videos/${inst.id}.mp4`;
       const fallbackVideoSrc = `videos/tech_${tech.key}.mp4`;
       const fallbackImgSrc = `videos/frames/tech_${tech.key}.jpg`;
+      // Registrar aquí los IDs o claves cuando existan archivos .mp4 en /videos para evitar peticiones 404
+      const AVAILABLE_VIDEO_CLIPS = new Set();
       let triedFallbackVideo = false;
 
       pipUsingVideo = false;
@@ -6515,6 +6603,29 @@
       pipCaptionOverlay.classList.add('hidden');
       pipPlayBtn.classList.add('hidden');
       pipPlaceholder.classList.remove('hidden');
+
+      const showFallbackImage = () => {
+        pipVideo.classList.add('hidden');
+        pipImage.onload = () => {
+          pipPlaceholder.classList.add('hidden');
+          pipImage.classList.remove('hidden');
+          pipCaptionOverlay.classList.remove('hidden');
+          pipPlayBtn.classList.remove('hidden');
+          pipPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        };
+        pipImage.onerror = () => {
+          pipImage.classList.add('hidden');
+          pipCaptionOverlay.classList.add('hidden');
+          pipPlayBtn.classList.add('hidden');
+          pipPlaceholder.classList.remove('hidden');
+        };
+        pipImage.src = fallbackImgSrc;
+      };
+
+      if (!AVAILABLE_VIDEO_CLIPS.has(inst.id) && !AVAILABLE_VIDEO_CLIPS.has(`tech_${tech.key}`)) {
+        showFallbackImage();
+        return;
+      }
 
       pipVideo.onloadeddata = () => {
         pipUsingVideo = true;
@@ -6528,31 +6639,16 @@
       };
 
       pipVideo.onerror = () => {
-        if (!triedFallbackVideo) {
+        if (!triedFallbackVideo && AVAILABLE_VIDEO_CLIPS.has(`tech_${tech.key}`)) {
           triedFallbackVideo = true;
           pipVideo.src = fallbackVideoSrc;
           pipVideo.load();
         } else {
-          // Mostrar imagen fotorrealista de entrega con animación cinematográfica
-          pipVideo.classList.add('hidden');
-          pipImage.onload = () => {
-            pipPlaceholder.classList.add('hidden');
-            pipImage.classList.remove('hidden');
-            pipCaptionOverlay.classList.remove('hidden');
-            pipPlayBtn.classList.remove('hidden');
-            pipPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
-          };
-          pipImage.onerror = () => {
-            pipImage.classList.add('hidden');
-            pipCaptionOverlay.classList.add('hidden');
-            pipPlayBtn.classList.add('hidden');
-            pipPlaceholder.classList.remove('hidden');
-          };
-          pipImage.src = fallbackImgSrc;
+          showFallbackImage();
         }
       };
 
-      pipVideo.src = primarySrc;
+      pipVideo.src = AVAILABLE_VIDEO_CLIPS.has(inst.id) ? primarySrc : fallbackVideoSrc;
       pipVideo.load();
     }
 
@@ -6750,12 +6846,58 @@
       });
     }
 
+    const trocarPanelBody = document.getElementById('trocar-panel-body');
+    const trocarCollapseBtn = document.getElementById('trocar-collapse-btn');
+    const trocarHideBtn = document.getElementById('trocar-hide-btn');
+    const trocarShowPill = document.getElementById('trocar-show-pill');
+    let trocarPanelCollapsed = false;
+    let trocarPanelHidden = false;
+
+    function syncTrocarPanelChrome(isTrocar) {
+      if (!isTrocar) {
+        trocarPanel.classList.add('hidden');
+        trocarShowPill.classList.add('hidden');
+        return;
+      }
+      trocarPanel.classList.toggle('hidden', trocarPanelHidden);
+      trocarShowPill.classList.toggle('hidden', !trocarPanelHidden);
+      if (trocarPanelBody) trocarPanelBody.classList.toggle('hidden', trocarPanelCollapsed);
+      if (trocarCollapseBtn) {
+        trocarCollapseBtn.innerHTML = trocarPanelCollapsed
+          ? '<i class="fa-solid fa-chevron-down"></i>'
+          : '<i class="fa-solid fa-chevron-up"></i>';
+        trocarCollapseBtn.title = trocarPanelCollapsed ? 'Expandir panel' : 'Compactar panel';
+      }
+    }
+
+    if (trocarCollapseBtn) {
+      trocarCollapseBtn.addEventListener('click', () => {
+        trocarPanelCollapsed = !trocarPanelCollapsed;
+        syncTrocarPanelChrome(currentInstrument && currentInstrument.builder === 'trocar');
+      });
+    }
+    if (trocarHideBtn) {
+      trocarHideBtn.addEventListener('click', () => {
+        trocarPanelHidden = true;
+        syncTrocarPanelChrome(currentInstrument && currentInstrument.builder === 'trocar');
+      });
+    }
+    if (trocarShowPill) {
+      trocarShowPill.addEventListener('click', () => {
+        trocarPanelHidden = false;
+        syncTrocarPanelChrome(currentInstrument && currentInstrument.builder === 'trocar');
+      });
+    }
+
     function updateTrocarPanelVisibility(inst) {
       const isTrocar = inst && inst.builder === 'trocar';
-      trocarPanel.classList.toggle('hidden', !isTrocar);
       if (isTrocar) {
+        // En ventanas estrechas (<1150px) inicia compactado para no solapar el Trócar ni el PiP
+        trocarPanelHidden = false;
+        trocarPanelCollapsed = window.innerWidth < 1150;
         selectTrocarPartUI('overview', false);
       }
+      syncTrocarPanelChrome(isTrocar);
     }
 
     document.querySelectorAll('.trocar-part-btn').forEach(btn => {
@@ -6784,34 +6926,89 @@
       });
     });
 
-    window.addEventListener('resize', () => {
-      camera.aspect = mountEl.clientWidth / mountEl.clientHeight;
+    function handleViewportResize() {
+      const w = mountEl.clientWidth || 1;
+      const h = mountEl.clientHeight || 1;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(mountEl.clientWidth, mountEl.clientHeight);
+      renderer.setSize(w, h);
+      requestRender();
+    }
+    window.addEventListener('resize', handleViewportResize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(handleViewportResize).observe(mountEl);
+    }
+
+    // Atajos de teclado: "/" enfoca búsqueda, "Escape" cierra paneles móviles o PiP expandido
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileDrawers();
+        if (pipExpanded) {
+          pipExpanded = false;
+          pipCard.className = 'w-56 sm:w-64 bg-surgical-900/95 backdrop-blur-md border border-slate-700/90 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300';
+          document.getElementById('pip-expand-btn').innerHTML = '<i class="fa-solid fa-expand"></i>';
+        }
+      } else if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        searchInput.focus();
+      }
     });
+
+    // Asegurar re-render tras controles UI que mutan escena/materiales sin mover cámara
+    ['btn-ruler', 'btn-ruler-mobile', 'btn-wireframe', 'btn-autorotate', 'btn-autorotate-mobile', 'btn-reset-cam', 'btn-reset-cam-mobile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', requestRender);
+    });
+    articulationSlider.addEventListener('input', requestRender);
+    document.querySelectorAll('.env-btn, .cam-preset-btn, .esu-mode-btn, .trocar-part-btn').forEach(el => {
+      el.addEventListener('click', requestRender);
+    });
+
+    let lastCamPos = camera.position.clone();
+    let lastCamTarget = controls.target.clone();
 
     function animate() {
       requestAnimationFrame(animate);
 
+      let activeFrame = needsRender;
       if (camAnim) {
         camAnim.progress += 0.065;
         const ease = 1 - Math.pow(1 - Math.min(camAnim.progress, 1), 3);
         camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
         controls.target.lerpVectors(camAnim.startLook, camAnim.endLook, ease);
         if (camAnim.progress >= 1) camAnim = null;
+        activeFrame = true;
       }
 
       if (currentModelObj && currentModelObj.tickEffect) {
         currentModelObj.tickEffect(performance.now() * 0.001);
+        activeFrame = true;
       }
 
+      if (controls.autoRotate) activeFrame = true;
+
       controls.update();
-      renderer.render(scene, camera);
+
+      if (
+        camera.position.distanceToSquared(lastCamPos) > 1e-8 ||
+        controls.target.distanceToSquared(lastCamTarget) > 1e-8
+      ) {
+        activeFrame = true;
+        lastCamPos.copy(camera.position);
+        lastCamTarget.copy(controls.target);
+      }
+
+      if (activeFrame) {
+        needsRender = false;
+        renderer.render(scene, camera);
+      }
     }
 
     window.onload = function () {
       renderInstrumentList();
-      selectInstrument(INSTRUMENTS[0]);
+      const hashCode = (window.location.hash || '').replace('#', '').trim().toUpperCase();
+      const initialInst = INSTRUMENTS.find(i => i.code.toUpperCase() === hashCode) || INSTRUMENTS[0];
+      selectInstrument(initialInst);
       animate();
     };
   </script>

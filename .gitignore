@@ -1,0 +1,5 @@
+# Archivos locales de referencia / capturas de navegador que no pertenecen a la web
+Instrumental/
+.DS_Store
+Thumbs.db
+node_modules/
