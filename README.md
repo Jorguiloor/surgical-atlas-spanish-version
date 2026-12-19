@@ -51,22 +51,21 @@ El visor cuenta con **24 constructores paramétricos (`BUILDERS`)** basados en *
 ## Cómo funciona la arquitectura
 
 ```text
-ATLAS INSTRUMENTAL/
-├── atlas_3d_de_instrumental_quir_rgico.html   # Aplicación completa (UI + Motor Three.js + 46 fichas + 24 builders)
-├── generate_delivery_videos.mjs               # Pipeline Node.js (Nano Banana 2.1 + Gemini Omni 1.2 Flash) para generar .mp4
-├── models/
-│   ├── bisturi_3.glb                          # Modelo GLB de referencia (bisturí #3)
-│   └── bisturi_4.glb                          # Modelo GLB de referencia (bisturí #4)
-└── videos/
-    └── frames/                                # 8 escenas fotorrealistas de entrega quirúrgica (.jpg)
-        ├── tech_neutral_zone.jpg
-        ├── tech_ring_palm.jpg
-        ├── tech_pencil_grip.jpg
-        ├── tech_handle_first.jpg
-        ├── tech_bimanual_closed.jpg
-        ├── tech_tubing_control.jpg
-        ├── tech_lap_shaft.jpg
-        └── tech_lap_scope.jpg
+surgical-atlas-spanish-version/
+├── index.html                                     # Redirección directa para GitHub Pages
+└── ATLAS INSTRUMENTAL/
+    ├── index.html                                 # Punto de entrada principal de la aplicación
+    ├── atlas_3d_de_instrumental_quir_rgico.html   # Archivo fuente (UI + Motor Three.js + 46 fichas + 24 builders)
+    └── videos/
+        └── frames/                                # 8 escenas fotorrealistas de entrega quirúrgica (.jpg)
+            ├── tech_neutral_zone.jpg
+            ├── tech_ring_palm.jpg
+            ├── tech_pencil_grip.jpg
+            ├── tech_handle_first.jpg
+            ├── tech_bimanual_closed.jpg
+            ├── tech_tubing_control.jpg
+            ├── tech_lap_shaft.jpg
+            └── tech_lap_scope.jpg
 ```
 
 ### Flujo interno en el archivo HTML
@@ -77,37 +76,37 @@ ATLAS INSTRUMENTAL/
 
 ---
 
-## Cómo ejecutar en local
+## Cómo ejecutarlo localmente
 
-Por políticas de seguridad de los navegadores (CORS), el visor debe abrirse desde un servidor HTTP local (no con doble clic directo como `file://`) para cargar correctamente imágenes, módulos y modelos `.glb`.
+### 1. Descargar o clonar el repositorio
+- **Opción A (ZIP):** En GitHub haz clic en **`Code` → `Download ZIP`** y descomprime la carpeta en tu equipo.
+- **Opción B (Git):**
+  ```bash
+  git clone https://github.com/Jorguiloor/surgical-atlas-spanish-version.git
+  cd surgical-atlas-spanish-version
+  ```
 
-En PowerShell, dentro de la carpeta `ATLAS INSTRUMENTAL`:
+### 2. Iniciar un servidor web local
+Por políticas de seguridad de los navegadores (CORS), el visor debe abrirse mediante un servidor HTTP local (evita abrir el HTML con doble clic directo como `file://`) para cargar correctamente las texturas e imágenes de la guía de entrega.
 
-```powershell
-# Opción con Node.js
-npx --yes serve -l 8766 .
+Elige **cualquiera** de estas opciones desde la carpeta raíz del proyecto (funciona en Windows, macOS y Linux):
 
-# O con Python (si está instalado)
-python -m http.server 8766
-```
+- **Con VS Code (sin comandos):** Instala la extensión **Live Server**, abre la carpeta del proyecto, haz clic derecho sobre `index.html` y selecciona **Open with Live Server**.
+- **Con Python:**
+  ```bash
+  python -m http.server 8080
+  ```
+- **Con Node.js:**
+  ```bash
+  npx --yes serve -l 8080 .
+  ```
 
-Luego abre en tu navegador: `http://localhost:8766/atlas_3d_de_instrumental_quir_rgico.html`
-
----
-
-## Generación opcional de videos `.mp4` reales
-El script `generate_delivery_videos.mjs` automatiza la generación de clips de 5 segundos (720p) con **Nano Banana 2.1** (`gemini-nano-banana-2.1`) + **Gemini Omni 1.2 Flash** (`gemini-omni-1.2-flash`) usando una clave de Google AI Studio con facturación activa (*Paid Tier*):
-
-```powershell
-$env:GEMINI_API_KEY="TU_CLAVE_CON_FACTURACION"
-node generate_delivery_videos.mjs --mode techniques   # 8 videos base por técnica
-node generate_delivery_videos.mjs --mode all          # 46 videos individuales
-```
+### 3. Abrir en el navegador
+Ingresa a **`http://localhost:8080/`** (o al puerto que indique tu servidor) para acceder directamente al Atlas Quirúrgico 3D.
 
 ---
 
 ## Próximas mejoras planificadas
-- [ ] Refinar el modelado 3D detallado del resto de familias (pinzas de disección Adson/DeBakey, Allis/Babcock/Foerster, portaagujas, separadores Balfour/Finochietto y laparoscopia) al mismo nivel de precisión que Bisturí, Tijeras, Electrobisturí, Kelly/Mosquito y Killian.
+- [ ] Refinar el modelado 3D detallado del resto de familias (pinzas Allis, Backhaus, Weitlaner, Mayo-Hegar, Pozzi, Verbrugge, Luer y Satinsky) al mismo nivel de precisión que Bisturí, Tijeras, Electrobisturí, Kelly/Mosquito, Babcock, Foerster, Riñonera, Trócar y Killian.
 - [ ] Incorporar etiquetas anatómicas interactivas (hotspots 3D con partes de cada instrumento).
 - [ ] Modo evaluación / quiz para identificar instrumental por morfología y función quirúrgica.
-- [ ] Generar los clips `.mp4` reales de entrega al cirujano para el módulo PiP.
