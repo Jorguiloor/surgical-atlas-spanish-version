@@ -3459,7 +3459,429 @@
     }
 
     // --- 6. PINZAS DE PRENSIÓN ANILLADAS (ALLIS, BABCOCK, FOERSTER) ---
+    function buildBabcock() {
+      const root = new THREE.Group();
+      // Escala métrica fiel: Pinza Atraumática de Babcock 160 mm (16.0 cm) · 1 unidad ≈ 33.3 mm
+      // Anchura real de punta atraumática: ~9.6 mm (0.29 u) · Longitud de mandíbula desde Box-Lock: ~55 mm (1.65 u)
+      const shaftLen = 2.52;
+      const jawLen = 1.65;
+      const hallmark = 'BABCOCK 160mm · ATRAUMATIC · CE';
+
+      // Cruce real en X a través del Box-Lock:
+      // ringSign = +1: Anilla SUPERIOR (+Y) -> cruza Box-Lock -> Mandíbula INFERIOR (-Y)
+      // ringSign = -1: Anilla INFERIOR (-Y) -> cruza Box-Lock -> Mandíbula SUPERIOR (+Y)
+      function createCrossingBabcockBranch(ringSign) {
+        const half = new THREE.Group();
+        const jawSign = -ringSign;
+        const ringY = ringSign * 0.42;
+        const ringX = -shaftLen - 0.36;
+
+        // 1) Anilla ovalada ergonómica + cuello forjado pulido
+        const ring = createErgonomicFingerRing(0.45, 0.35, 0.058, MAYO_MIRROR_BEVEL);
+        ring.position.set(ringX, ringY, ringSign * 0.008);
+        half.add(ring);
+
+        const neckPts = [
+          new THREE.Vector3(ringX + 0.41, ringY * 0.88, ringSign * 0.009),
+          new THREE.Vector3(-shaftLen + 0.14, ringY * 0.72, ringSign * 0.011)
+        ];
+        half.add(new THREE.Mesh(
+          createChamferedBarGeometry(new THREE.CatmullRomCurve3(neckPts), (u) => 0.062 - u * 0.005, () => 0.044, 8),
+          MAYO_MIRROR_BEVEL
+        ));
+
+        // 2) Cremallera de 3 dientes entrelazados (Ratchet)
+        half.add(createInterlockingRatchet(-shaftLen + 0.32, ringSign, 1.0));
+
+        // 3) Caña satinada estilizada que converge al Box-Lock
+        const zBranch = ringSign * 0.015;
+        const shaftPts = [
+          new THREE.Vector3(-shaftLen + 0.13, ringY * 0.71, ringSign * 0.011),
+          new THREE.Vector3(-shaftLen * 0.52, ringSign * 0.160, zBranch),
+          new THREE.Vector3(-0.18, ringSign * 0.040, zBranch),
+          new THREE.Vector3(0.03, jawSign * 0.008, 0)
+        ];
+        const shaftMesh = new THREE.Mesh(
+          createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(shaftPts),
+            (u) => 0.058 - u * 0.008,
+            (u) => 0.042 - u * 0.007,
+            24
+          ),
+          MAYO_SATIN_STEEL
+        );
+        shaftMesh.castShadow = true;
+        half.add(shaftMesh);
+
+        // Grabado láser nítido en ambas caras externas
+        const laserPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.18, 0.095),
+          getHemostatLaserMaterial(hallmark)
+        );
+        laserPlane.position.set(-shaftLen * 0.50, ringSign * 0.158, ringSign * 0.056);
+        laserPlane.rotation.z = -ringSign * 0.122;
+        if (ringSign < 0) laserPlane.rotation.y = Math.PI;
+        half.add(laserPlane);
+
+        // Mejillas fresadas del Box-Lock embutido
+        if (ringSign > 0) {
+          const boxShape = new THREE.Shape();
+          const bw = 0.148, bh = 0.090, br = 0.032;
+          boxShape.moveTo(-bw + br, -bh);
+          boxShape.lineTo(bw - br, -bh);
+          boxShape.quadraticCurveTo(bw, -bh, bw, -bh + br);
+          boxShape.lineTo(bw, bh - br);
+          boxShape.quadraticCurveTo(bw, bh, bw - br, bh);
+          boxShape.lineTo(-bw + br, bh);
+          boxShape.quadraticCurveTo(-bw, bh, -bw, bh - br);
+          boxShape.lineTo(-bw, -bh + br);
+          boxShape.quadraticCurveTo(-bw, -bh, -bw + br, -bh);
+          const boxGeo = new THREE.ExtrudeGeometry(boxShape, {
+            depth: 0.098,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            bevelSize: 0.011,
+            bevelThickness: 0.009
+          });
+          boxGeo.center();
+          const boxCheeks = new THREE.Mesh(boxGeo, MAYO_SATIN_STEEL);
+          boxCheeks.castShadow = true;
+          half.add(boxCheeks);
+        }
+
+        // 4) Cuello distal fino desde el Box-Lock hasta el inicio de la fenestración triangular (x = 0 -> 0.70)
+        const jawNeckPts = [
+          new THREE.Vector3(0.02, jawSign * 0.010, 0),
+          new THREE.Vector3(0.32, jawSign * 0.034, 0),
+          new THREE.Vector3(0.60, jawSign * 0.068, 0),
+          new THREE.Vector3(0.72, jawSign * 0.092, 0)
+        ];
+        const jawNeckMesh = new THREE.Mesh(
+          createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(jawNeckPts),
+            (u) => 0.044 - u * 0.015,
+            (u) => 0.048 - u * 0.008,
+            16
+          ),
+          MAYO_SATIN_STEEL
+        );
+        jawNeckMesh.castShadow = true;
+        half.add(jawNeckMesh);
+
+        // 5) Cestilla triangular fenestrada (dos tirantes planos arqueados que dejan luz cilíndrica atraumática)
+        // Anchura real en punta: ±0.145 u -> 0.29 u totales (~9.6 mm en pinza Babcock de 16 cm)
+        const tipHalfW = 0.145;
+        for (const zSide of [-1, 1]) {
+          const strutPts = [
+            new THREE.Vector3(0.68, jawSign * 0.084, zSide * 0.014),
+            new THREE.Vector3(0.84, jawSign * 0.132, zSide * 0.056),
+            new THREE.Vector3(1.06, jawSign * 0.205, zSide * 0.104),
+            new THREE.Vector3(1.28, jawSign * 0.238, zSide * 0.134),
+            new THREE.Vector3(1.47, jawSign * 0.180, zSide * 0.145),
+            new THREE.Vector3(1.57, jawSign * 0.072, zSide * 0.145),
+            new THREE.Vector3(jawLen - 0.035, jawSign * 0.018, zSide * (tipHalfW - 0.012))
+          ];
+          const strutGeo = createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(strutPts),
+            (u) => 0.020 - u * 0.004,
+            (u) => 0.021 - u * 0.004,
+            24
+          );
+          const strutMesh = new THREE.Mesh(strutGeo, MAYO_MIRROR_BEVEL);
+          strutMesh.castShadow = true;
+          half.add(strutMesh);
+        }
+
+        // 6) Barra distal transversal plana atraumática (sin dientes, bordes redondeados y micro-estriado fino)
+        const barLenX = 0.088;   // ~2.9 mm de apoyo longitudinal suave
+        const barThickY = 0.024; // ~0.8 mm de espesor por mandíbula
+        const barWidthZ = tipHalfW * 2 + 0.014; // ~9.6 mm reales
+        const tipShape = new THREE.Shape();
+        const hx = barLenX * 0.5, hz = barWidthZ * 0.5, cr = 0.022;
+        tipShape.moveTo(-hx + cr, -hz);
+        tipShape.lineTo(hx - cr, -hz);
+        tipShape.quadraticCurveTo(hx, -hz, hx, -hz + cr);
+        tipShape.lineTo(hx, hz - cr);
+        tipShape.quadraticCurveTo(hx, hz, hx - cr, hz);
+        tipShape.lineTo(-hx + cr, hz);
+        tipShape.quadraticCurveTo(-hx, hz, -hx, hz - cr);
+        tipShape.lineTo(-hx, -hz + cr);
+        tipShape.quadraticCurveTo(-hx, -hz, -hx + cr, -hz);
+        const tipBarGeo = new THREE.ExtrudeGeometry(tipShape, {
+          depth: barThickY,
+          bevelEnabled: true,
+          bevelSegments: 3,
+          bevelSize: 0.006,
+          bevelThickness: 0.005
+        });
+        tipBarGeo.rotateX(Math.PI / 2);
+        tipBarGeo.center();
+        const tipBarMesh = new THREE.Mesh(tipBarGeo, MAYO_MIRROR_BEVEL);
+        tipBarMesh.position.set(jawLen - 0.022, jawSign * (barThickY * 0.5 + 0.005), 0);
+        tipBarMesh.castShadow = true;
+        half.add(tipBarMesh);
+
+        // Micro-estrías transversales atraumáticas en la cara interna de oclusión (5 surcos paralelos finos)
+        const ridgeGeo = new THREE.BoxGeometry(0.0085, 0.005, barWidthZ * 0.86);
+        for (let r = -2; r <= 2; r++) {
+          const ridge = new THREE.Mesh(ridgeGeo, MAYO_SATIN_STEEL);
+          ridge.position.set(
+            jawLen - 0.022 + r * 0.015,
+            jawSign * 0.0032,
+            0
+          );
+          half.add(ridge);
+        }
+
+        return half;
+      }
+
+      const branchA = createCrossingBabcockBranch(1);   // Anilla arriba -> Mandíbula abajo
+      const branchB = createCrossingBabcockBranch(-1);  // Anilla abajo  -> Mandíbula arriba
+
+      // Remache central esmerilado a ras
+      const rivetR = 0.043;
+      const rivetDepth = 0.124;
+      const rivetRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR * 1.24, rivetR * 1.24, rivetDepth - 0.004, 24).rotateX(Math.PI / 2),
+        MAT.steelDarkPivot
+      );
+      const rivetPin = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR, rivetR, rivetDepth, 24).rotateX(Math.PI / 2),
+        MAYO_MIRROR_BEVEL
+      );
+
+      const rootX = 0.65;
+      const rootY = 0.60;
+      root.add(branchA, branchB, rivetRing, rivetPin);
+      root.position.set(rootX, rootY, 0);
+
+      return {
+        root,
+        defaultArticulation: 0.22,
+        anchors: {
+          tip: new THREE.Vector3(rootX + jawLen * 0.82, rootY, 0),
+          joint: new THREE.Vector3(rootX, rootY, 0)
+        },
+        updateArticulation: (t) => {
+          const angle = t * 0.34;
+          branchA.rotation.z = -angle;
+          branchB.rotation.z = angle;
+        }
+      };
+    }
+
+    function buildFoerster() {
+      const root = new THREE.Group();
+      // Escala métrica fiel: Pinza de Foerster (Porta-esponjas / de Aros) 240 mm (24.0 cm) · 1 u ≈ 41 mm
+      // Cuerpo largo y esbelto, Box-Lock a ~40% desde la punta, aros ovalados fenestrados (~27 x 13.5 mm) con estriado transversal interno
+      const shaftLen = 3.22;
+      const jawLen = 1.92;
+      const hallmark = 'FOERSTER 240mm · STAINLESS 316L · CE';
+
+      // Cruce real en X a través del Box-Lock:
+      // ringSign = +1: Anilla SUPERIOR (+Y) -> cruza Box-Lock -> Mandíbula INFERIOR (-Y)
+      // ringSign = -1: Anilla INFERIOR (-Y) -> cruza Box-Lock -> Mandíbula SUPERIOR (+Y)
+      function createCrossingFoersterBranch(ringSign) {
+        const half = new THREE.Group();
+        const jawSign = -ringSign;
+        const ringY = ringSign * 0.42;
+        const ringX = -shaftLen - 0.36;
+
+        // 1) Anilla ovalada ergonómica + cuello forjado pulido
+        const ring = createErgonomicFingerRing(0.45, 0.35, 0.056, MAYO_MIRROR_BEVEL);
+        ring.position.set(ringX, ringY, ringSign * 0.008);
+        half.add(ring);
+
+        const neckPts = [
+          new THREE.Vector3(ringX + 0.41, ringY * 0.88, ringSign * 0.009),
+          new THREE.Vector3(-shaftLen + 0.14, ringY * 0.72, ringSign * 0.011)
+        ];
+        half.add(new THREE.Mesh(
+          createChamferedBarGeometry(new THREE.CatmullRomCurve3(neckPts), (u) => 0.058 - u * 0.005, () => 0.042, 8),
+          MAYO_MIRROR_BEVEL
+        ));
+
+        // 2) Cremallera de 3 dientes entrelazados (Ratchet)
+        half.add(createInterlockingRatchet(-shaftLen + 0.32, ringSign, 1.0));
+
+        // 3) Caña larga, esbelta y elástica (firma visual de la Foerster de 24 cm)
+        const zBranch = ringSign * 0.015;
+        const shaftPts = [
+          new THREE.Vector3(-shaftLen + 0.13, ringY * 0.71, ringSign * 0.011),
+          new THREE.Vector3(-shaftLen * 0.62, ringSign * 0.195, zBranch),
+          new THREE.Vector3(-shaftLen * 0.28, ringSign * 0.088, zBranch),
+          new THREE.Vector3(-0.18, ringSign * 0.036, zBranch),
+          new THREE.Vector3(0.03, jawSign * 0.008, 0)
+        ];
+        const shaftMesh = new THREE.Mesh(
+          createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(shaftPts),
+            (u) => 0.055 - u * 0.008,
+            (u) => 0.040 - u * 0.006,
+            28
+          ),
+          MAYO_SATIN_STEEL
+        );
+        shaftMesh.castShadow = true;
+        half.add(shaftMesh);
+
+        // Grabado láser en ambas caras externas
+        const laserPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.30, 0.092),
+          getHemostatLaserMaterial(hallmark)
+        );
+        laserPlane.position.set(-shaftLen * 0.50, ringSign * 0.160, ringSign * 0.054);
+        laserPlane.rotation.z = -ringSign * 0.098;
+        if (ringSign < 0) laserPlane.rotation.y = Math.PI;
+        half.add(laserPlane);
+
+        // Mejillas fresadas del Box-Lock embutido
+        if (ringSign > 0) {
+          const boxShape = new THREE.Shape();
+          const bw = 0.150, bh = 0.088, br = 0.032;
+          boxShape.moveTo(-bw + br, -bh);
+          boxShape.lineTo(bw - br, -bh);
+          boxShape.quadraticCurveTo(bw, -bh, bw, -bh + br);
+          boxShape.lineTo(bw, bh - br);
+          boxShape.quadraticCurveTo(bw, bh, bw - br, bh);
+          boxShape.lineTo(-bw + br, bh);
+          boxShape.quadraticCurveTo(-bw, bh, -bw, bh - br);
+          boxShape.lineTo(-bw, -bh + br);
+          boxShape.quadraticCurveTo(-bw, -bh, -bw + br, -bh);
+          const boxGeo = new THREE.ExtrudeGeometry(boxShape, {
+            depth: 0.096,
+            bevelEnabled: true,
+            bevelSegments: 3,
+            bevelSize: 0.011,
+            bevelThickness: 0.009
+          });
+          boxGeo.center();
+          const boxCheeks = new THREE.Mesh(boxGeo, MAYO_SATIN_STEEL);
+          boxCheeks.castShadow = true;
+          half.add(boxCheeks);
+        }
+
+        // 4) Brazo distal esbelto con ligera curvatura elástica para alojar gasas dobladas sin deformarse
+        const ovalCenterX = jawLen - 0.34; // x = 1.58 (el aro se extiende de 1.24 a 1.92)
+        const armPts = [
+          new THREE.Vector3(0.02, jawSign * 0.010, 0),
+          new THREE.Vector3(0.45, jawSign * 0.044, 0),
+          new THREE.Vector3(0.92, jawSign * 0.052, 0),
+          new THREE.Vector3(1.26, jawSign * 0.022, 0)
+        ];
+        const armMesh = new THREE.Mesh(
+          createChamferedBarGeometry(
+            new THREE.CatmullRomCurve3(armPts),
+            (u) => 0.044 - u * 0.014,
+            (u) => 0.048 - u * 0.008,
+            20
+          ),
+          MAYO_SATIN_STEEL
+        );
+        armMesh.castShadow = true;
+        half.add(armMesh);
+
+        // 5) Aro ovalado fenestrado real (~27 mm x 13.5 mm -> 0.68 u x 0.34 u) con bisel dorsal y cara interna plana
+        const rxOut = 0.34, rzOut = 0.172;
+        const rxIn = 0.225, rzIn = 0.096;
+        const ringThick = 0.032;
+
+        const outerOval = new THREE.Shape();
+        outerOval.absellipse(0, 0, rxOut, rzOut, 0, Math.PI * 2, false, 0);
+        const innerHole = new THREE.Path();
+        innerHole.absellipse(0, 0, rxIn, rzIn, 0, Math.PI * 2, true, 0);
+        outerOval.holes.push(innerHole);
+
+        const ovalGeo = new THREE.ExtrudeGeometry(outerOval, {
+          depth: ringThick,
+          curveSegments: 36,
+          bevelEnabled: true,
+          bevelSegments: 3,
+          bevelSize: 0.007,
+          bevelThickness: 0.006
+        });
+        ovalGeo.rotateX(Math.PI / 2);
+        ovalGeo.center();
+
+        const ovalMesh = new THREE.Mesh(ovalGeo, MAYO_MIRROR_BEVEL);
+        ovalMesh.position.set(ovalCenterX, jawSign * (ringThick * 0.5 + 0.007), 0);
+        ovalMesh.castShadow = true;
+        half.add(ovalMesh);
+
+        // 6) Estriado transversal físico 3D en toda la cara interna de oclusión del aro (sujeción antideslizante de gasas)
+        const numRidges = 13;
+        const ridgeMat = MAT.steelDarkPivot;
+        for (let i = 0; i < numRidges; i++) {
+          const u = -0.84 + (i / (numRidges - 1)) * 1.68; // -0.84 .. +0.84 del semieje rxOut
+          const lx = u * rxOut;
+          const zOutAtX = rzOut * Math.sqrt(Math.max(0, 1 - (lx / rxOut) * (lx / rxOut)));
+          const inTerm = 1 - (lx / rxIn) * (lx / rxIn);
+          if (inTerm > 0.04) {
+            // Zona fenestrada: dos rieles laterales (+Z y -Z)
+            const zInAtX = rzIn * Math.sqrt(inTerm);
+            const railW = (zOutAtX - zInAtX) * 0.84;
+            const zMid = (zOutAtX + zInAtX) * 0.5;
+            if (railW > 0.014) {
+              const rGeo = new THREE.BoxGeometry(0.011, 0.007, railW);
+              for (const zSide of [-1, 1]) {
+                const ridge = new THREE.Mesh(rGeo, ridgeMat);
+                ridge.position.set(ovalCenterX + lx, jawSign * 0.0042, zSide * zMid);
+                half.add(ridge);
+              }
+            }
+          } else {
+            // Puentes proximal y distal del aro: estría continua de lado a lado
+            const fullW = zOutAtX * 1.68;
+            if (fullW > 0.025) {
+              const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.007, fullW), ridgeMat);
+              ridge.position.set(ovalCenterX + lx, jawSign * 0.0042, 0);
+              half.add(ridge);
+            }
+          }
+        }
+
+        return half;
+      }
+
+      const branchA = createCrossingFoersterBranch(1);   // Anilla arriba -> Mandíbula abajo
+      const branchB = createCrossingFoersterBranch(-1);  // Anilla abajo  -> Mandíbula arriba
+
+      // Remache central esmerilado a ras
+      const rivetR = 0.043;
+      const rivetDepth = 0.122;
+      const rivetRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR * 1.24, rivetR * 1.24, rivetDepth - 0.004, 24).rotateX(Math.PI / 2),
+        MAT.steelDarkPivot
+      );
+      const rivetPin = new THREE.Mesh(
+        new THREE.CylinderGeometry(rivetR, rivetR, rivetDepth, 24).rotateX(Math.PI / 2),
+        MAYO_MIRROR_BEVEL
+      );
+
+      const rootX = 0.72;
+      const rootY = 0.66;
+      root.add(branchA, branchB, rivetRing, rivetPin);
+      root.position.set(rootX, rootY, 0);
+
+      return {
+        root,
+        defaultArticulation: 0.24,
+        anchors: {
+          tip: new THREE.Vector3(rootX + jawLen - 0.34, rootY, 0),
+          joint: new THREE.Vector3(rootX, rootY, 0)
+        },
+        updateArticulation: (t) => {
+          const angle = t * 0.30;
+          branchA.rotation.z = -angle;
+          branchB.rotation.z = angle;
+        }
+      };
+    }
+
     function buildGrasperRing(params) {
+      if (params.jawStyle === 'babcock') return buildBabcock();
+      if (params.jawStyle === 'foerster') return buildFoerster();
       const root = new THREE.Group();
       const isFoerster = params.jawStyle === 'foerster';
       const shaftLen = isFoerster ? 3.25 : 2.55;
