@@ -2,6 +2,8 @@
 
 Aplicación web interactiva en **español** para la visualización, inspección anatómica y aprendizaje de **46 instrumentos quirúrgicos** en **3D PBR** (*Physically Based Rendering*), orientada a estudiantes de medicina, enfermería quirúrgica, instrumentación y personal de central de esterilización.
 
+Entra al repositorio en GitHub (https://github.com/Jorguiloor/surgical-atlas-spanish-version)
+
 ---
 
 ## Características principales
